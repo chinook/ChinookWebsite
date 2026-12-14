@@ -1,11 +1,200 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Chinook- ÉTS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinook ÉTS – La voiture éolienne</title>
+    <meta name="description" content="Chinook ÉTS, club scientifique de l'ÉTS qui conçoit et fabrique une voiture à énergie éolienne.">
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icônes des réseaux sociaux -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    Chinook C14
+
+    <!-- ===================== EN-TÊTE ===================== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Chinook – Accueil">
+                <!-- Remplacer par <img src="images/logo.png" alt="Chinook"> si vous avez le logo -->
+                <svg class="logo-icon" viewBox="0 0 60 50" aria-hidden="true">
+                    <line x1="30" y1="30" x2="30" y2="2" />
+                    <line x1="30" y1="30" x2="4" y2="46" />
+                    <line x1="30" y1="30" x2="56" y2="46" />
+                </svg>
+                <span class="logo-text">
+                    <span class="logo-title">CHINOOK</span>
+                    <span class="logo-subtitle">LA VOITURE ÉOLIENNE</span>
+                </span>
+            </a>
+
+            <!-- Menu mobile (sans JavaScript) -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir le menu">
+                <span></span>
+            </label>
+
+            <nav class="main-nav">
+                <ul>
+                    <li class="has-dropdown">
+                        <a href="index.html">Français</a>
+                        <ul class="dropdown">
+                            <li><a href="a-propos.html">À propos</a></li>
+                            <li><a href="equipe.html">L'équipe</a></li>
+                            <li><a href="vehicules.html">Les véhicules</a></li>
+                            <li><a href="photos.html">Photos</a></li>
+                            <li><a href="videos.html">Vidéos</a></li>
+                            <li><a href="contribuer.html">Contribuer</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-dropdown">
+                        <a href="en/index.html">English</a>
+                        <ul class="dropdown">
+                            <li><a href="en/about.html">About Us</a></li>
+                            <li><a href="en/team.html">The team</a></li>
+                            <li><a href="en/prototypes.html">The prototypes</a></li>
+                            <li><a href="en/photos.html">Photos</a></li>
+                            <li><a href="en/videos.html">Videos</a></li>
+                            <li><a href="en/contribute.html">Contribute</a></li>
+                            <li><a href="en/contact.html">Contact Us</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="partenaires.html">Partenaires</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================== BANNIÈRE ===================== -->
+        <section class="hero">
+            <h1>La voiture éolienne</h1>
+        </section>
+
+        <!-- ===================== IMAGE PRINCIPALE ===================== -->
+        <section class="container">
+            <figure class="img-frame img-main">
+                <img src="images/accueil-principale.jpg" alt="Le Chinook sur la digue face à la mer">
+            </figure>
+        </section>
+
+        <!-- ===================== PRÉSENTATION ===================== -->
+        <section class="container about">
+            <div class="about-text">
+                <h2>Le CHINOOK</h2>
+                <p>
+                    Mis sur pied en avril 2009, Chinook ÉTS a accueilli plusieurs étudiants au cours de son
+                    existence. C'est par passion pour l'ingénierie et la conviction ferme de pouvoir faire
+                    progresser le développement des technologies propres qu'une vingtaine d'étudiants de
+                    disciplines variées unissent leurs efforts dans le défi qu'est le Chinook. Qu'ils soient
+                    en génie mécanique, électrique, logiciel ou production automatisée, tous ont leur rôle à
+                    jouer au sein de l'équipe pour relever ce défi technique haut en couleur. Au cours des
+                    dernières années, l'équipe a su relever plusieurs défis en optimisant les systèmes de
+                    transmission de puissance, en améliorant les profils aérodynamiques du véhicule ainsi
+                    qu'en améliorant continuellement l'efficacité des pales et du diffuseur.
+                </p>
+
+                <h2>Notre mission</h2>
+                <p>
+                    À l'heure actuelle, le développement durable et l'environnement sont au cœur des
+                    préoccupations pour conserver nos milieux de vie tels que nous les connaissons. Nous nous
+                    trouvons à un moment décisif du mouvement mondial qui a été entrepris en force par les
+                    étudiants qui seront les professionnels de demain. Pour prendre cette direction, nous
+                    devons mobiliser nos énergies pour développer des énergies vertes sans ralentir les
+                    développements technologiques. Voilà exactement le créneau du club scientifique
+                    Chinook ÉTS&nbsp;: trouver des solutions innovantes à des problématiques bien réelles en
+                    transport et en énergie. Concrètement, des dizaines d'étudiants travaillent
+                    d'arrache-pied chaque année à fabriquer et assembler un véhicule à énergie éolienne.
+                </p>
+            </div>
+
+            <figure class="img-frame img-side">
+                <img src="images/accueil-equipe.jpg" alt="Membres de l'équipe travaillant sur une roue du véhicule">
+            </figure>
+        </section>
+
+        <!-- ===================== GALERIE DES VÉHICULES ===================== -->
+        <section class="container gallery">
+            <figure class="img-frame">
+                <img src="images/vehicule-1.jpg" alt="Prototype Chinook noir">
+            </figure>
+            <figure class="img-frame">
+                <img src="images/vehicule-2.jpg" alt="Prototype Chinook rouge">
+            </figure>
+            <figure class="img-frame">
+                <img src="images/vehicule-3.jpg" alt="Prototype Chinook bleu">
+            </figure>
+        </section>
+    </main>
+
+    <!-- ===================== PIED DE PAGE ===================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h3>Français</h3>
+                    <ul>
+                        <li><a href="a-propos.html">À Propos</a>
+                            <ul>
+                                <li><a href="equipe.html">L'équipe</a></li>
+                                <li><a href="vehicules.html">Les véhicules</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="medias.html">Médias</a>
+                            <ul>
+                                <li><a href="photos.html">Photos</a></li>
+                                <li><a href="videos.html">Vidéos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="partenaires.html">Partenaires</a></li>
+                        <li><a href="contribuer.html">Contribuer</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>English</h3>
+                    <ul>
+                        <li><a href="en/about.html">About Us</a>
+                            <ul>
+                                <li><a href="en/team.html">The team</a></li>
+                                <li><a href="en/prototypes.html">The prototypes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="en/medias.html">Medias</a>
+                            <ul>
+                                <li><a href="en/photos.html">Photos</a></li>
+                                <li><a href="en/videos.html">Videos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="en/partners.html">Partners</a></li>
+                        <li><a href="en/contribute.html">Contribute</a></li>
+                        <li><a href="en/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <!-- Remplacer les "#" par les vrais liens -->
+                <div class="socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:" aria-label="Courriel"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+                <p class="copyright">© Copyright 2026. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
 </body>
 </html>
