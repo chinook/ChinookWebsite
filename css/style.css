@@ -1,29 +1,12 @@
-/* =========================================================
-   Chinook ÉTS – Feuille de style principale
-   ========================================================= */
+/* ======== Chinook ÉTS – Feuille de style principale ======== */
 
-:root {
-    --color-text: #222;
-    --color-text-light: #555;
-    --color-line: #ddd;
-    --color-dark: #111;
-    --color-footer: #cbcbcb;
-    --color-accent: #3d9be9;
-    --color-placeholder: #e4e6ea;
+/* ======== Variables ======== */
 
-    --font: "Montserrat", Arial, sans-serif;
-    --max-width: 1300px;
-    --header-height: 120px;
-}
+:root {--color-text: #222; --color-text-light: #555; --color-line: #ddd; --color-dark: #111; --color-footer: #cbcbcb; --color-accent: #3d9be9; --color-placeholder: #e4e6ea; --font: "Montserrat", Arial, sans-serif; --max-width: 1300px; --header-height: 120px;}
 
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
+/* ======== Base ======== */
 
-/* ======== Exemple ======== */
-
+*, *::before, *::after {box-sizing: border-box;}
 body {margin: 0; font-family: var(--font); color: var(--color-text); background: #fff; line-height: 1.6;}
 img {display: block; max-width: 100%;}
 a {color: inherit;}
@@ -31,465 +14,109 @@ a {color: inherit;}
 
 /* ======== En-tête ======== */
 
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: #fff;
-    border-top: 3px solid #eee;
-}
+.site-header {position: sticky; top: 0; z-index: 100; background: #fff; border-top: 3px solid #eee;}
+.header-inner {position: relative; display: flex; align-items: center; height: var(--header-height); padding: 0 36px;}
 
-.header-inner {
-    position: relative;
-    display: flex;
-    align-items: center;
-    height: var(--header-height);
-    padding: 0 36px;
-}
+/* Logo */
+.logo {display: flex; align-items: flex-end; gap: 2px; text-decoration: none; color: var(--color-dark);}
+.logo-icon {width: 52px; height: 44px; stroke: var(--color-dark); stroke-width: 2; stroke-linecap: round;}
+.logo-text {display: flex; flex-direction: column; line-height: 1.1;}
+.logo-title {font-size: 26px; font-weight: 600; letter-spacing: 4px;}
+.logo-subtitle {font-size: 9px; font-weight: 700; letter-spacing: 1.5px; margin-left: 18px;}
 
-/* --- Logo --- */
-.logo {
-    display: flex;
-    align-items: flex-end;
-    gap: 2px;
-    text-decoration: none;
-    color: var(--color-dark);
-}
-
-.logo-icon {
-    width: 52px;
-    height: 44px;
-    stroke: var(--color-dark);
-    stroke-width: 2;
-    stroke-linecap: round;
-}
-
-.logo-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-}
-
-.logo-title {
-    font-size: 26px;
-    font-weight: 600;
-    letter-spacing: 4px;
-}
-
-.logo-subtitle {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-left: 18px;
-}
-
-/* --- Navigation --- */
-.main-nav {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.main-nav > ul {
-    display: flex;
-    gap: 44px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.main-nav a {
-    display: block;
-    text-decoration: none;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    padding: 8px 0;
-    transition: color 0.2s;
-}
-
-.main-nav a:hover {
-    color: var(--color-accent);
-}
+/* Navigation */
+.main-nav {position: absolute; left: 50%; transform: translateX(-50%);}
+.main-nav > ul {display: flex; gap: 44px; margin: 0; padding: 0; list-style: none;}
+.main-nav a {display: block; text-decoration: none; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; padding: 8px 0; transition: color 0.2s;}
+.main-nav a:hover {color: var(--color-accent);}
 
 /* Menus déroulants */
-.has-dropdown {
-    position: relative;
-}
-
-.dropdown {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    min-width: 190px;
-    margin: 0;
-    padding: 10px 0;
-    list-style: none;
-    background: #fff;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
-    opacity: 0;
-    visibility: hidden;
-    transform: translate(-50%, 8px);
-    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
-}
-
-.has-dropdown:hover .dropdown,
-.has-dropdown:focus-within .dropdown {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0);
-}
-
-.dropdown a {
-    padding: 8px 20px;
-    font-size: 13px;
-    text-transform: none;
-}
+.has-dropdown {position: relative;}
+.dropdown {position: absolute; top: 100%; left: 50%; min-width: 190px; margin: 0; padding: 10px 0; list-style: none; background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); opacity: 0; visibility: hidden; transform: translate(-50%, 8px); transition: opacity 0.2s, transform 0.2s, visibility 0.2s;}
+.has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown {opacity: 1; visibility: visible; transform: translate(-50%, 0);}
+.dropdown a {padding: 8px 20px; font-size: 13px; text-transform: none;}
 
 /* Bouton hamburger (caché sur ordinateur) */
-.nav-toggle,
-.nav-toggle-label {
-    display: none;
-}
+.nav-toggle, .nav-toggle-label {display: none;}
 
-/* =========================================================
-   Bannière
-   ========================================================= */
+/* ======== Bannière ======== */
 
-.hero {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 263px;
-    padding: 40px 20px;
-    background-color: #0b0b0b;
-    /* Image de fond (carbonfiber2.png tournée de 90°) – l'autre option : carbonfiber.png */
-    background-image: url("../images/carbonfiber.png");
-    background-size: cover;
-    background-position: center;
-}
+.hero {display: flex; align-items: center; justify-content: center; min-height: 263px; padding: 40px 20px; background-color: #0b0b0b; background-image: url("../images/carbonfiber.png"); background-size: cover; background-position: center;}
+.hero h1 {margin: 0; color: #fff; font-size: clamp(2.2rem, 6.5vw, 5.6rem); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; text-align: center; line-height: 1.1;}
 
-.hero h1 {
-    margin: 0;
-    color: #fff;
-    font-size: clamp(2.2rem, 6.5vw, 5.6rem);
-    font-weight: 700;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    text-align: center;
-    line-height: 1.1;
-}
+/* ======== Cadres d'images (espace réservé tant que l'image manque) ======== */
 
-/* =========================================================
-   Cadres d'images (avec espace réservé tant que l'image manque)
-   ========================================================= */
+.img-frame {position: relative; margin: 0; overflow: hidden; background: var(--color-placeholder);}
+.img-frame::before {content: "Image à venir"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #999; font-size: 14px; letter-spacing: 1px; text-transform: uppercase;}
+/* font-size: 0 cache le texte alt si l'image est absente */
+.img-frame img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; font-size: 0;}
+.img-main {max-width: 1100px; margin: 70px auto 0; aspect-ratio: 16 / 9;}
 
-.img-frame {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-    background: var(--color-placeholder);
-}
+/* ======== Présentation (texte + image) ======== */
 
-.img-frame::before {
-    content: "Image à venir";
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #999;
-    font-size: 14px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
+.about {display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 90px;}
+.about h2 {margin: 0 0 22px; padding-bottom: 12px; border-bottom: 1px solid var(--color-line); font-size: 30px; font-weight: 700; color: #000;}
+.about h2:not(:first-child) {margin-top: 50px;}
+.about p {margin: 0; font-size: 15px; font-weight: 300; line-height: 2; letter-spacing: 0.6px; text-align: justify; color: var(--color-text-light);}
+.img-side {min-height: 500px;}
 
-.img-frame img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    font-size: 0; /* cache le texte alt si l'image est absente */
-}
+/* ======== Galerie des véhicules ======== */
 
-.img-main {
-    max-width: 1100px;
-    margin: 70px auto 0;
-    aspect-ratio: 16 / 9;
-}
+.gallery {display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; align-items: center; margin-top: 60px; margin-bottom: 100px;}
+.gallery .img-frame {aspect-ratio: 4 / 3;}
 
-/* =========================================================
-   Présentation (texte + image)
-   ========================================================= */
+/* ======== Pied de page ======== */
 
-.about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    margin-top: 90px;
-}
+.site-footer {position: relative; background: var(--color-footer); border-top: 2px solid #8cc8f5;}
+.footer-inner {display: flex; justify-content: space-between; gap: 40px; max-width: 1300px; margin: 0 auto; padding: 55px 100px 70px;}
+.footer-links {display: flex; gap: 120px;}
+.footer-col h3 {margin: 0 0 18px; font-size: 18px; font-weight: 400;}
+.footer-col ul {margin: 0; padding: 0; list-style: none;}
+.footer-col ul ul {padding-left: 13px;}
+.footer-col a {display: inline-block; font-size: 13px; line-height: 1.75; text-decoration: underline; text-decoration-color: #999; text-underline-offset: 3px; color: #333;}
+.footer-col a:hover {color: #000; text-decoration-color: #000;}
+.footer-right {display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 60px;}
+.socials {display: flex; gap: 14px;}
+.socials a {font-size: 20px; color: #8a8a8a; transition: color 0.2s;}
+.socials a:hover {color: #333;}
+.copyright {margin: 0; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px;}
 
-.about h2 {
-    margin: 0 0 22px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--color-line);
-    font-size: 30px;
-    font-weight: 700;
-    color: #000;
-}
-
-.about h2:not(:first-child) {
-    margin-top: 50px;
-}
-
-.about p {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 300;
-    line-height: 2;
-    letter-spacing: 0.6px;
-    text-align: justify;
-    color: var(--color-text-light);
-}
-
-.img-side {
-    min-height: 500px;
-}
-
-/* =========================================================
-   Galerie des véhicules
-   ========================================================= */
-
-.gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 60px;
-    align-items: center;
-    margin-top: 60px;
-    margin-bottom: 100px;
-}
-
-.gallery .img-frame {
-    aspect-ratio: 4 / 3;
-}
-
-/* =========================================================
-   Pied de page
-   ========================================================= */
-
-.site-footer {
-    position: relative;
-    background: var(--color-footer);
-    border-top: 2px solid #8cc8f5;
-}
-
-.footer-inner {
-    display: flex;
-    justify-content: space-between;
-    gap: 40px;
-    max-width: 1300px;
-    margin: 0 auto;
-    padding: 55px 100px 70px;
-}
-
-.footer-links {
-    display: flex;
-    gap: 120px;
-}
-
-.footer-col h3 {
-    margin: 0 0 18px;
-    font-size: 18px;
-    font-weight: 400;
-}
-
-.footer-col ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.footer-col ul ul {
-    padding-left: 13px;
-}
-
-.footer-col a {
-    display: inline-block;
-    font-size: 13px;
-    line-height: 1.75;
-    text-decoration: underline;
-    text-decoration-color: #999;
-    text-underline-offset: 3px;
-    color: #333;
-}
-
-.footer-col a:hover {
-    color: #000;
-    text-decoration-color: #000;
-}
-
-.footer-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 60px;
-}
-
-.socials {
-    display: flex;
-    gap: 14px;
-}
-
-.socials a {
-    font-size: 20px;
-    color: #8a8a8a;
-    transition: color 0.2s;
-}
-
-.socials a:hover {
-    color: #333;
-}
-
-.copyright {
-    margin: 0;
-    font-size: 10px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-}
-
-/* =========================================================
-   Responsive
-   ========================================================= */
+/* ======== Responsive – tablette ======== */
 
 @media (max-width: 1000px) {
-    .about {
-        grid-template-columns: 1fr;
-    }
-
-    .img-side {
-        min-height: 0;
-        aspect-ratio: 4 / 3;
-    }
-
-    .gallery {
-        gap: 24px;
-    }
-
-    .footer-inner {
-        flex-direction: column;
-        padding: 50px 40px;
-    }
-
-    .footer-right {
-        align-items: flex-start;
-        gap: 24px;
-    }
+    .about {grid-template-columns: 1fr;}
+    .img-side {min-height: 0; aspect-ratio: 4 / 3;}
+    .gallery {gap: 24px;}
+    .footer-inner {flex-direction: column; padding: 50px 40px;}
+    .footer-right {align-items: flex-start; gap: 24px;}
 }
 
-@media (max-width: 800px) {
-    :root {
-        --header-height: 80px;
-    }
+/* ======== Responsive – mobile ======== */
 
-    .header-inner {
-        justify-content: space-between;
-        padding: 0 20px;
-    }
+@media (max-width: 800px) {
+    :root {--header-height: 80px;}
+    .header-inner {justify-content: space-between; padding: 0 20px;}
 
     /* Hamburger */
-    .nav-toggle-label {
-        display: flex;
-        align-items: center;
-        width: 32px;
-        height: 32px;
-        cursor: pointer;
-    }
+    .nav-toggle-label {display: flex; align-items: center; width: 32px; height: 32px; cursor: pointer;}
+    .nav-toggle-label span, .nav-toggle-label span::before, .nav-toggle-label span::after {display: block; width: 28px; height: 2px; background: var(--color-dark); position: relative; transition: transform 0.2s;}
+    .nav-toggle-label span::before, .nav-toggle-label span::after {content: ""; position: absolute;}
+    .nav-toggle-label span::before {top: -8px;}
+    .nav-toggle-label span::after {top: 8px;}
 
-    .nav-toggle-label span,
-    .nav-toggle-label span::before,
-    .nav-toggle-label span::after {
-        display: block;
-        width: 28px;
-        height: 2px;
-        background: var(--color-dark);
-        position: relative;
-        transition: transform 0.2s;
-    }
+    /* Menu */
+    .main-nav {position: absolute; top: 100%; left: 0; right: 0; transform: none; background: #fff; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); display: none;}
+    .nav-toggle:checked ~ .main-nav {display: block;}
+    .main-nav > ul {flex-direction: column; gap: 0; padding: 10px 20px 20px;}
+    .dropdown {position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; padding: 0 0 6px 14px; min-width: 0;}
+    .has-dropdown:hover .dropdown, .has-dropdown:focus-within .dropdown {transform: none;}
+    .dropdown a {padding: 4px 0;}
 
-    .nav-toggle-label span::before,
-    .nav-toggle-label span::after {
-        content: "";
-        position: absolute;
-    }
-
-    .nav-toggle-label span::before { top: -8px; }
-    .nav-toggle-label span::after  { top: 8px; }
-
-    .main-nav {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        transform: none;
-        background: #fff;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
-        display: none;
-    }
-
-    .nav-toggle:checked ~ .main-nav {
-        display: block;
-    }
-
-    .main-nav > ul {
-        flex-direction: column;
-        gap: 0;
-        padding: 10px 20px 20px;
-    }
-
-    .dropdown {
-        position: static;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        box-shadow: none;
-        padding: 0 0 6px 14px;
-        min-width: 0;
-    }
-
-    .has-dropdown:hover .dropdown,
-    .has-dropdown:focus-within .dropdown {
-        transform: none;
-    }
-
-    .dropdown a {
-        padding: 4px 0;
-    }
-
-    .container {
-        padding: 0 20px;
-    }
-
-    .img-main {
-        margin-top: 40px;
-    }
-
-    .about {
-        margin-top: 50px;
-    }
-
-    .about h2 {
-        font-size: 24px;
-    }
-
-    .gallery {
-        grid-template-columns: 1fr;
-        margin-bottom: 60px;
-    }
-
-    .footer-links {
-        gap: 60px;
-    }
+    /* Contenu */
+    .container {padding: 0 20px;}
+    .img-main {margin-top: 40px;}
+    .about {margin-top: 50px;}
+    .about h2 {font-size: 24px;}
+    .gallery {grid-template-columns: 1fr; margin-bottom: 60px;}
+    .footer-links {gap: 60px;}
 }
