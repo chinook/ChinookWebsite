@@ -22,33 +22,14 @@
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    font-family: var(--font);
-    color: var(--color-text);
-    background: #fff;
-    line-height: 1.6;
-}
+/* ======== Exemple ======== */
 
-img {
-    display: block;
-    max-width: 100%;
-}
+body {margin: 0; font-family: var(--font); color: var(--color-text); background: #fff; line-height: 1.6;}
+img {display: block; max-width: 100%;}
+a {color: inherit;}
+.container {width: 100%; max-width: var(--max-width); margin: 0 auto; padding: 0 40px;}
 
-a {
-    color: inherit;
-}
-
-.container {
-    width: 100%;
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 40px;
-}
-
-/* =========================================================
-   En-tête
-   ========================================================= */
+/* ======== En-tête ======== */
 
 .site-header {
     position: sticky;
@@ -182,12 +163,10 @@ a {
     min-height: 263px;
     padding: 40px 20px;
     background-color: #0b0b0b;
-    /* Motif fibre de carbone en CSS – peut être remplacé par une image :
-       background: url("../images/carbone.jpg") center / cover; */
-    background-image:
-        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 6px),
-        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.6) 0 2px, transparent 2px 6px),
-        linear-gradient(180deg, #161616, #050505);
+    /* Image de fond (carbonfiber2.png tournée de 90°) – l'autre option : carbonfiber.png */
+    background-image: url("../images/carbonfiber.png");
+    background-size: cover;
+    background-position: center;
 }
 
 .hero h1 {
