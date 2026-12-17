@@ -2,7 +2,7 @@
 
 /* ======== Variables ======== */
 
-:root {--color-text: #222; --color-text-light: #555; --color-line: #ddd; --color-dark: #111; --color-footer: #cbcbcb; --color-accent: #3d9be9; --color-placeholder: #e4e6ea; --font: "Montserrat", Arial, sans-serif; --max-width: 1300px; --header-height: 120px;}
+:root {--color-text: #222; --color-text-light: #170000; --color-line: #ddd; --color-dark: #111; --color-footer: #cbcbcb; --color-accent: #3d9be9; --color-placeholder: #e4e6ea; --font: "Montserrat", Arial, sans-serif; --max-width: 1300px; --header-height: 120px;}
 
 /* ======== Base ======== */
 
