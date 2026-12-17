@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos – Chinook ÉTS</title>
+    <meta name="description" content="Qui sommes-nous, le véhicule et la course : découvrez Chinook ÉTS, le club de la voiture éolienne.">
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icônes des réseaux sociaux -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===================== EN-TÊTE ===================== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="logo" aria-label="Chinook – Accueil">
+                <img src="../images/LogoChinookGeneral.png" alt="Chinook">
+            </a>
+
+            <!-- Menu mobile (sans JavaScript) -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Ouvrir le menu">
+                <span></span>
+            </label>
+
+            <nav class="main-nav">
+                <ul>
+                    <li class="has-dropdown">
+                        <a href="index.html">Français</a>
+                        <ul class="dropdown">
+                            <li><a href="a-propos.html">À propos</a></li>
+                            <li><a href="equipe.html">L'équipe</a></li>
+                            <li><a href="vehicules.html">Les véhicules</a></li>
+                            <li><a href="photos.html">Photos</a></li>
+                            <li><a href="videos.html">Vidéos</a></li>
+                            <li><a href="contribuer.html">Contribuer</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </li>
+                    <li class="has-dropdown">
+                        <a href="en/index.html">English</a>
+                        <ul class="dropdown">
+                            <li><a href="en/about.html">About Us</a></li>
+                            <li><a href="en/team.html">The team</a></li>
+                            <li><a href="en/prototypes.html">The prototypes</a></li>
+                            <li><a href="en/photos.html">Photos</a></li>
+                            <li><a href="en/videos.html">Videos</a></li>
+                            <li><a href="en/contribute.html">Contribute</a></li>
+                            <li><a href="en/contact.html">Contact Us</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="partenaires.html">Partenaires</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================== BANNIÈRE ===================== -->
+        <section class="hero">
+            <h1>À propos</h1>
+        </section>
+
+        <!-- ===================== QUI SOMMES-NOUS ===================== -->
+        <section class="container about">
+            <figure class="img-frame img-side">
+                <img src="images/EquipeC12.jpg" alt="Photo d'équipe C12 en compétition">
+            </figure>
+
+            <div class="about-text">
+                <h2>Qui sommes-nous?</h2>
+                <p>
+                    Fondé en 2009, Chinook ÉTS a pour but de concevoir et fabriquer un véhicule
+                    capable d'atteindre la plus grande efficacité possible avec comme seul carburant
+                    l'énergie d'un vent de face. La passion coule littéralement dans nos veines,
+                    nous sommes tous très dévoués et touchés par l'énergie éolienne. Certains de nos
+                    membres nous ont même déjà quittés dans le passé pour effectuer un stage chez LM
+                    Wind Power, un fabricant d'éoliennes en Gaspésie. Chacun de nous est extrêmement
+                    fier du véhicule et des performances que nous avons su réaliser. La motivation
+                    de se dépasser soi-même, tout en visant un nouveau record mondial, nous donne
+                    l'énergie et la motivation d'améliorer sans cesse le véhicule.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===================== LE VÉHICULE ===================== -->
+        <section class="container about">
+            <div class="about-text">
+                <h2>Le véhicule</h2>
+                <p>
+                    À propulsion entièrement mécanique, le Chinook tire son énergie d'un vent de
+                    face qui entraîne l'éolienne. Le couple ainsi généré est transféré par
+                    différents boitiers d'engrenages et arbres de transmission à une transmission à
+                    planétaires de 14 rapports qui permet de décupler l'énergie transférée aux
+                    roues. Différents systèmes mécaniques tels que la rotation de l'éolienne, le
+                    calage des pales et le changement de vitesse sont asservis pour obtenir la
+                    meilleure performance possible en fonction des données récoltées par les
+                    différents capteurs installés sur le véhicule. Toutes les données reçues et
+                    générées sont transférées via un CANBUS au cerveau de la voiture, la boite noire
+                    Chinook. Finalement, toutes ces données sont acheminées en temps réel à une
+                    station fixe qui permet de voir les performances du véhicule et de modifier
+                    certains paramètres en cas d'urgence.
+                </p>
+            </div>
+
+            <figure class="img-frame img-side">
+                <img src="images/CompetitionC12Pousse.jpg" alt="Vehicule en compétition qui se fait pousser">
+            </figure>
+        </section>
+
+        <!-- ===================== LA COURSE ===================== -->
+        <section class="container about">
+            <figure class="img-frame img-side">
+                <img src="images/CompetitionC12Loin.jpg" alt="Photo de loin de la compétition C12">
+            </figure>
+
+            <div class="about-text">
+                <h2>La course</h2>
+                <p>
+                    La course Racing Aeolus, organisée par la fondation néerlandaise Wind Energy
+                    Events, se tient chaque année au mois d'août à Den Helder sur la rive de la mer
+                    du Nord. La piste d'une longueur de 600 mètres doit être parcourue en un minimum
+                    de temps avec comme seule énergie un vent soufflant face contraire au véhicule.
+                    Le but est simple&nbsp;: atteindre la plus grande efficacité possible en termes
+                    de ratio de vitesse moyenne du véhicule par rapport à la vitesse moyenne du
+                    vent. Pour être en mesure de participer, les équipes doivent avoir un véhicule
+                    répondant à un cahier des charges très précis. En plus de l'épreuve principale,
+                    l'épreuve d'accélération communément appelée «&nbsp;drag race&nbsp;» récompense
+                    l'équipe ayant un véhicule capable de démarrer sans aucune poussée et de
+                    franchir une distance de 100 mètres le plus rapidement possible. Finalement, le
+                    prix Gérard Broers est attribué au véhicule jugé le plus innovant.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================== PIED DE PAGE ===================== -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h3>Français</h3>
+                    <ul>
+                        <li><a href="a-propos.html">À Propos</a>
+                            <ul>
+                                <li><a href="equipe.html">L'équipe</a></li>
+                                <li><a href="vehicules.html">Les véhicules</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="medias.html">Médias</a>
+                            <ul>
+                                <li><a href="photos.html">Photos</a></li>
+                                <li><a href="videos.html">Vidéos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="partenaires.html">Partenaires</a></li>
+                        <li><a href="contribuer.html">Contribuer</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>English</h3>
+                    <ul>
+                        <li><a href="en/about.html">About Us</a>
+                            <ul>
+                                <li><a href="en/team.html">The team</a></li>
+                                <li><a href="en/prototypes.html">The prototypes</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="en/medias.html">Medias</a>
+                            <ul>
+                                <li><a href="en/photos.html">Photos</a></li>
+                                <li><a href="en/videos.html">Videos</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="en/partners.html">Partners</a></li>
+                        <li><a href="en/contribute.html">Contribute</a></li>
+                        <li><a href="en/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <!-- Remplacer les "#" par les vrais liens -->
+                <div class="socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="mailto:" aria-label="Courriel"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+                <p class="copyright">© Copyright 2026. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
