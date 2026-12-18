@@ -108,6 +108,8 @@ a {color: inherit;}
 .logo-frame {aspect-ratio: 3 / 2; background: #fff; border: 1px solid var(--color-line);}
 .logo-frame::before {content: "Logo à venir";}
 :lang(en) .logo-frame::before {content: "Logo coming soon";}
+/* Cache "Logo à venir" dès qu'un vrai logo est en place (sinon le texte paraît à travers les logos transparents) */
+.logo-frame:has(img:not([src$="NomDuLogo.png"]))::before {content: none;}
 .logo-frame img {padding: 20px; object-fit: contain;}
 
 /* Catégories de partenaires : les logos rapetissent de Platine à Bronze */
