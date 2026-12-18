@@ -104,11 +104,25 @@ a {color: inherit;}
 
 /* Partenaires */
 .logo-grid {display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;}
-.logo-frame {aspect-ratio: 3 / 2;}
+/* Le logo est affiché en entier sur fond blanc */
+.logo-frame {aspect-ratio: 3 / 2; background: #fff; border: 1px solid var(--color-line);}
 .logo-frame::before {content: "Logo à venir";}
 :lang(en) .logo-frame::before {content: "Logo coming soon";}
-/* Le logo est affiché en entier sur fond blanc */
-.logo-frame img {padding: 20px; background: #fff; object-fit: contain;}
+.logo-frame img {padding: 20px; object-fit: contain;}
+
+/* Catégories de partenaires : les logos rapetissent de Platine à Bronze */
+.tier + .tier {margin-top: 70px;}
+.tier > h2 {text-align: center; border-bottom-width: 3px;}
+.tier-platine > h2 {border-bottom-color: #9fb3bd;}
+.tier-or > h2 {border-bottom-color: #d4af37;}
+.tier-argent > h2 {border-bottom-color: #b4b6ba;}
+.tier-bronze > h2 {border-bottom-color: #b9773f;}
+.tier-logos {display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;}
+.tier-platine .logo-frame {width: 460px;}
+.tier-or .logo-frame {width: 320px;}
+.tier-argent .logo-frame {width: 240px;}
+.tier-bronze .logo-frame {width: 190px;}
+.tier-bronze .logo-frame img {padding: 14px;}
 
 /* Contact */
 .contact-grid {display: grid; grid-template-columns: repeat(3, 1fr); gap: 50px;}
@@ -174,5 +188,12 @@ a {color: inherit;}
     .section > h2, .intro h2 {font-size: 24px;}
     .media-links, .video-grid {grid-template-columns: 1fr;}
     .card-grid, .logo-grid {gap: 20px;}
+    .tier + .tier {margin-top: 50px;}
+    .tier-logos {gap: 16px;}
+    .tier-platine .logo-frame {width: 100%; max-width: 400px;}
+    .tier-or .logo-frame {width: 100%; max-width: 300px;}
+    .tier-argent .logo-frame {width: calc(50% - 8px);}
+    .tier-bronze .logo-frame {width: calc(33.333% - 11px);}
+    .tier-bronze .logo-frame img {padding: 8px;}
     .footer-links {gap: 60px;}
 }
