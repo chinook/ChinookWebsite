@@ -115,7 +115,7 @@ a {color: inherit;}
 /* Catégories de partenaires : les logos rapetissent de Platine à Bronze */
 .tier + .tier {margin-top: 70px;}
 .tier > h2 {text-align: center; border-bottom-width: 3px;}
-.tier-platine > h2 {border-bottom-color: #9fb3bd;}
+.tier-platine > h2 {border-bottom-color: #92b7ca;}
 .tier-or > h2 {border-bottom-color: #d4af37;}
 .tier-argent > h2 {border-bottom-color: #b4b6ba;}
 .tier-bronze > h2 {border-bottom-color: #b9773f;}
