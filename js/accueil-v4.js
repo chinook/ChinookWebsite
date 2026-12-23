@@ -1,4 +1,4 @@
-/* ======== Chinook ÉTS – Accueil, version 4 (fusion de la 2 et de la 3) ======== */
+/* ======== Chinook ÉTS – Accueil, version 4 ======== */
 
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 
