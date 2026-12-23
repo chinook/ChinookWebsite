@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chinook ÉTS - La voiture éolienne</title>
+    <meta name="description" content="Chinook ÉTS, club scientifique de l'ÉTS qui conçoit et fabrique une voiture propulsée uniquement par le vent de face.">
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style-v3.css">
+    <script src="js/accueil-v3.js" defer></script>
+</head>
+<body>
+    <a href="#contenu" class="skip">Aller au contenu</a>
+
+    <div class="poster">
+        <!-- ===================== EN-TÊTE ===================== -->
+        <header class="head">
+            <a href="index-v3.html"><img src="images/LogoChinookGeneral.png" alt="Chinook, la voiture éolienne - Accueil" width="200" height="45"></a>
+            <!-- Menu sans JavaScript : <details> s'ouvre et se ferme tout seul -->
+            <details class="nav">
+                <summary>Menu</summary>
+                <nav aria-label="Menu principal">
+                    <a href="a-propos.html">À propos</a>
+                    <a href="equipe.html">L'équipe</a>
+                    <a href="vehicules.html">Les véhicules</a>
+                    <a href="photos.html">Photos</a>
+                    <a href="videos.html">Vidéos</a>
+                    <a href="partenaires.html">Partenaires</a>
+                    <a href="contribuer.html">Contribuer</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="en/index.html" lang="en" hreflang="en">English</a>
+                </nav>
+            </details>
+        </header>
+
+        <!-- ===================== AFFICHE ===================== -->
+        <section class="hero" id="contenu">
+            <div class="hero-text">
+                <h1>Plus <br>il vente, <br>plus elle <br>avance</h1>
+                <p>Chinook est la voiture éolienne des étudiants de l'ÉTS. Elle roule face au vent, et c'est lui qui la propulse.</p>
+                <a href="#trajet" class="btn">Comment c'est possible?</a>
+            </div>
+
+            <!-- Voiture vue de face, d'après la photo du Chinook 14 -->
+            <svg class="front" viewBox="0 0 600 790" role="img" aria-label="Dessin du Chinook vu de face : une grande éolienne à trois pales dans un anneau, au-dessus d'une coque basse et de son pilote">
+                <ellipse class="shade" cx="300" cy="768" rx="262" ry="14"/>
+                <!-- supports et mât -->
+                <path class="thin" d="M300 270 72 176M300 270 528 176"/>
+                <path class="ink" d="M289 270h22v360h-22z"/>
+                <!-- essieu et roues arrière -->
+                <path class="ink" d="M92 690h416v16H92z"/>
+                <rect class="ink" x="78" y="630" width="28" height="136" rx="14"/>
+                <rect class="ink" x="494" y="630" width="28" height="136" rx="14"/>
+                <!-- anneau -->
+                <circle class="ring" cx="300" cy="270" r="246"/>
+                <circle class="ring-light" cx="300" cy="270" r="257"/>
+                <!-- pales : tournées par js/accueil-v3.js -->
+                <g id="rotor">
+                    <path id="blade" d="M292 262C268 214 270 150 290 44h14c10 90 14 160 6 218z"/>
+                    <use href="#blade" transform="rotate(120 300 270)"/>
+                    <use href="#blade" transform="rotate(240 300 270)"/>
+                </g>
+                <circle class="ink" cx="300" cy="270" r="30"/>
+                <circle class="red" cx="300" cy="270" r="13"/>
+                <!-- pilote -->
+                <path class="paper" d="M232 672c0-52 28-74 68-74s68 22 68 74z"/>
+                <path class="ink" d="M256 574c0-34 18-54 44-54s44 20 44 54c0 30-18 46-44 46s-44-16-44-46z"/>
+                <path class="red" d="M264 570c20-9 52-9 72 0v17c-20 9-52 9-72 0z"/>
+                <!-- petites roues avant et coque -->
+                <rect class="ink" x="216" y="724" width="18" height="44" rx="8"/>
+                <rect class="ink" x="366" y="724" width="18" height="44" rx="8"/>
+                <path class="ink" d="M182 668c30-14 206-14 236 0 12 36-2 72-38 80-40 8-120 8-160 0-36-8-50-44-38-80z"/>
+                <path class="stripe" d="M200 690c50 24 150 24 200 0M214 716c50 18 122 18 172 0"/>
+            </svg>
+        </section>
+    </div>
+
+    <main>
+        <!-- ===================== PALMARÈS ===================== -->
+        <section class="band">
+            <h2>600&nbsp;mètres face au vent</h2>
+            <p class="big">Chaque mois d'août, la course Racing Aeolus se tient à Den Helder, aux Pays-Bas. Le but&nbsp;: rouler le plus vite possible par rapport au vent.</p>
+
+            <div class="results">
+                <a class="result" href="vehicules.html">
+                    <img src="images/VehiculeC11.png" alt="" loading="lazy">
+                    <h3>Chinook 11 <small>2023</small></h3>
+                    <p class="num">76&nbsp;%<small>de la vitesse du vent, par vents très faibles</small></p>
+                    <p class="num win">1<sup>re</sup> place<small>championne du monde</small></p>
+                </a>
+                <a class="result" href="vehicules.html">
+                    <img src="images/CompetitionC12Pousse.jpg" alt="" loading="lazy">
+                    <h3>Chinook 12 <small>2024</small></h3>
+                    <p class="num">96&nbsp;%<small>de la vitesse du vent, par vents puissants</small></p>
+                    <p class="num">2<sup>e</sup> place<small>et domination de l'épreuve d'accélération</small></p>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===================== TRAJET DE L'ÉNERGIE ===================== -->
+        <section class="band dark" id="trajet">
+            <h2>Le vent entre, <br>les roues tournent</h2>
+
+            <svg class="side" viewBox="0 0 1000 440" role="img" aria-label="Dessin du Chinook vu de profil : le vent traverse l'éolienne, le couple descend par le mât et rejoint les roues arrière">
+                <path class="wind" d="M40 70h470M130 120h380M10 170h500"/>
+                <path class="line faint" d="M0 422h1000"/>
+                <!-- coque -->
+                <path class="line fill" d="M60 374C160 322 330 294 520 290l172 4 8 80c-50 18-140 4-220 8-100 10-280 18-360 10-40-4-64-10-60-18z"/>
+                <path class="line faint" d="M150 352c130-30 260-38 420-34l118 4"/>
+                <circle class="line fill" cx="210" cy="396" r="25"/>
+                <!-- châssis et roue arrière -->
+                <path class="line" d="M692 304l26 0 0 62-18 0M718 352l82 20"/>
+                <circle class="line fill" cx="802" cy="370" r="51"/>
+                <path class="line faint" d="M802 319v102M751 370h102M766 334l72 72M838 334l-72 72"/>
+                <!-- mât, anneau et éolienne -->
+                <path class="line fill" d="M684 236h16v60h-16z"/>
+                <path class="line fill" d="M650 12l86 12c18 6 30 48 30 96s-12 90-30 96l-86 12z"/>
+                <ellipse class="line fill" cx="650" cy="120" rx="36" ry="108"/>
+                <path class="line" d="M650 120l-6-96M650 120l24 62M650 120l-26 58"/>
+                <path class="solid" d="M632 120c4-12 22-13 40-10 14 2 28 6 38 10-10 4-24 8-38 10-18 3-36 2-40-10z"/>
+                <!-- trajet de l'énergie -->
+                <path class="energy" d="M520 120H692V340L802 370"/>
+                <circle class="hot" cx="692" cy="340" r="11"/><circle class="hot" cx="802" cy="370" r="11"/>
+                <g class="tags">
+                    <text x="40" y="46">Vent de face</text>
+                    <text x="790" y="92">Éolienne et diffuseur</text>
+                    <text x="728" y="268">Arbres et engrenages</text>
+                    <text x="872" y="378">Roues</text>
+                </g>
+            </svg>
+
+            <ol class="steps">
+                <li><h3>Le vent de face</h3><p>C'est le seul carburant. L'anneau, appelé diffuseur, le canalise vers l'éolienne.</p></li>
+                <li><h3>L'éolienne</h3><p>Le vent fait tourner les pales. Leur angle s'ajuste pour en tirer la meilleure performance.</p></li>
+                <li><h3>Arbres et engrenages</h3><p>Ils descendent le couple jusqu'à une transmission à planétaires de 14&nbsp;rapports.</p></li>
+                <li><h3>Les roues</h3><p>Elles reçoivent cette énergie et poussent la voiture vers l'avant, contre le vent.</p></li>
+            </ol>
+        </section>
+
+        <!-- ===================== FICHE TECHNIQUE ===================== -->
+        <section class="specs">
+            <div class="specs-photo"><img src="images/Chinook14Volant.jpg" alt="Volant du Chinook 14 et son écran de données" width="1709" height="1139" loading="lazy"></div>
+            <div class="specs-text">
+                <h2>Chaque détail compte</h2>
+                <dl>
+                    <div><dt>Rapports de transmission</dt><dd>14</dd></div>
+                    <div><dt>Profils aérodynamiques dans les pales du Chinook 11</dt><dd>25</dd></div>
+                    <div><dt>Coefficient de traînée du Chinook 12</dt><dd>0,15</dd></div>
+                    <div><dt>Masse retirée entre le Chinook 11 et le 12</dt><dd>4&nbsp;kg</dd></div>
+                </dl>
+                <a href="vehicules.html" class="btn">Voir les véhicules</a>
+            </div>
+        </section>
+
+        <!-- ===================== ÉQUIPE ===================== -->
+        <section class="band team">
+            <h2>Vingt étudiants, un&nbsp;seul véhicule</h2>
+            <img src="images/Chinook14GaspesieTeam.jpg" alt="Dix membres de l'équipe derrière le Chinook 14, au bord de l'eau en Gaspésie" width="1709" height="1139" loading="lazy">
+            <div class="team-text">
+                <p class="big">Depuis avril 2009, une vingtaine d'étudiants en génie mécanique, électrique, logiciel et de la production automatisée conçoivent, fabriquent et assemblent le Chinook.</p>
+                <div>
+                    <p>Notre mission&nbsp;: trouver des solutions innovantes à des problèmes bien réels en transport et en énergie, et faire progresser les technologies propres.</p>
+                    <a href="equipe.html" class="btn">Rencontrer l'équipe</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== PARTENAIRES ===================== -->
+        <section class="band partners">
+            <h2>Merci à nos partenaires</h2>
+            <ul class="logos">
+                <li class="xl"><img src="images/sponsors/AEETSLogo.png" alt="AEETS" loading="lazy"></li>
+                <li class="xl"><img src="images/sponsors/ETSLogo.png" alt="ÉTS" loading="lazy"></li>
+                <li class="xl"><img src="images/sponsors/PRATTWHITNEYLogo.png" alt="Pratt &amp; Whitney" loading="lazy"></li>
+                <li class="xl"><img src="images/sponsors/PCMInoovationLogo.png" alt="PCM Innovation" loading="lazy"></li>
+                <li><img src="images/sponsors/CTALogo.png" alt="CTA" loading="lazy"></li>
+                <li><img src="images/sponsors/DrillmexLogo.png" alt="Drillmex" loading="lazy"></li>
+                <li><img src="images/sponsors/EnerconLogo.png" alt="Enercon" loading="lazy"></li>
+                <li><img src="images/sponsors/LMPOWERLogo.png" alt="LM Wind Power" loading="lazy"></li>
+                <li><img src="images/sponsors/PLACIDELogo.png" alt="Outillage Placide Mathieu" loading="lazy"></li>
+                <li><img src="images/sponsors/ScottBaderLogo.png" alt="Scott Bader" loading="lazy"></li>
+                <li><img src="images/sponsors/TexonicLogo.png" alt="Texonic" loading="lazy"></li>
+                <li><img src="images/sponsors/AltiumLogo.png" alt="Altium" loading="lazy"></li>
+                <li><img src="images/sponsors/AnsysLogo.png" alt="Ansys" loading="lazy"></li>
+                <li><img src="images/sponsors/EnduraLogo.png" alt="Endura" loading="lazy"></li>
+                <li><img src="images/sponsors/InnergexLogo.png" alt="Innergex" loading="lazy"></li>
+                <li><img src="images/sponsors/SolidWorksLogo.png" alt="SolidWorks" loading="lazy"></li>
+                <li><img src="images/sponsors/MilwaukeeLogo.png" alt="Milwaukee" loading="lazy"></li>
+                <li><img src="images/sponsors/LavergneLogo.png" alt="Lavergne" loading="lazy"></li>
+                <li><img src="images/sponsors/FusiaLogo.png" alt="Fusia" loading="lazy"></li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- ===================== APPEL ET PIED DE PAGE ===================== -->
+    <footer class="band foot">
+        <h2>Embarque avec nous</h2>
+        <div class="doors">
+            <a href="contribuer.html"><strong>Tu étudies à l'ÉTS</strong> Rejoins l'équipe</a>
+            <a href="contact.html"><strong>Vous êtes une entreprise</strong> Devenez partenaire</a>
+        </div>
+        <nav aria-label="Pied de page">
+            <a href="a-propos.html">À propos</a>
+            <a href="equipe.html">L'équipe</a>
+            <a href="vehicules.html">Les véhicules</a>
+            <a href="photos.html">Photos</a>
+            <a href="videos.html">Vidéos</a>
+            <a href="partenaires.html">Partenaires</a>
+            <a href="contact.html">Contact</a>
+            <a href="en/index.html" lang="en" hreflang="en">English</a>
+        </nav>
+        <p>© 2026 Chinook ÉTS, École de technologie supérieure, Montréal</p>
+    </footer>
+</body>
+</html>
