@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À propos - Chinook ÉTS</title>
+    <meta name="description" content="Qui sommes-nous, le véhicule et la course : découvrez Chinook ÉTS, le club étudiant de la voiture éolienne.">
+
+    <!-- Polices -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Saira:wdth,wght@100..125,500..700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style-v4.css">
+    <script src="js/accueil-v4.js" defer></script>
+</head>
+<body>
+    <a href="#contenu" class="skip">Aller au contenu</a>
+
+    <!-- ===================== EN-TÊTE ===================== -->
+    <header class="top" id="top">
+        <a href="index-v4.html" class="top-logo"><img src="../images/LogoChinookGeneral.png" alt="Chinook, la voiture éolienne - Accueil" width="200" height="45"></a>
+
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+
+        <nav class="menu" id="menu" aria-label="Menu principal">
+            <a href="a-propos.html" aria-current="page">À propos</a>
+            <a href="../ancien-site/equipe.html">L'équipe</a>
+            <a href="../ancien-site/vehicules.html">Les véhicules</a>
+            <a href="../ancien-site/medias.html">Médias</a>
+            <a href="../ancien-site/partenaires.html">Partenaires</a>
+            <a href="../ancien-site/contact.html">Contact</a>
+            <a href="../ancien-site/en/about.html" lang="en" hreflang="en">English</a>
+            <a href="../ancien-site/contribuer.html" class="btn btn-small">Contribuer</a>
+        </nav>
+    </header>
+
+    <main id="contenu">
+        <!-- ===================== TITRE ===================== -->
+        <section class="page-head">
+            <div class="page-head-text">
+                <h1>À propos</h1>
+                <p>Depuis 2009, des étudiants de l'ÉTS conçoivent et fabriquent un véhicule qui avance avec un seul carburant&nbsp;: le vent de face.</p>
+            </div>
+            <img src="../images/GroupeWeb.jpg" alt="Les seize membres de l'équipe Chinook 14, assis dans les gradins de l'ÉTS" width="2560" height="1707" fetchpriority="high">
+        </section>
+
+        <!-- ===================== QUI SOMMES-NOUS ===================== -->
+        <section class="band two-cols">
+            <h2>Qui sommes-nous?</h2>
+            <div class="prose">
+                <p class="prose-lead">Fondé en 2009, Chinook ÉTS a pour but de concevoir et fabriquer un véhicule capable d'atteindre la plus grande efficacité possible avec comme seul carburant l'énergie d'un vent de face.</p>
+                <p>La passion coule littéralement dans nos veines, nous sommes tous très dévoués et touchés par l'énergie éolienne. Certains de nos membres nous ont même déjà quittés dans le passé pour effectuer un stage chez LM Wind Power, un fabricant d'éoliennes en Gaspésie.</p>
+                <p>Chacun de nous est extrêmement fier du véhicule et des performances que nous avons su réaliser. La motivation de se dépasser soi-même, tout en visant un nouveau record mondial, nous donne l'énergie et la motivation d'améliorer sans cesse le véhicule.</p>
+            </div>
+        </section>
+
+        <!-- ===================== LE VÉHICULE ===================== -->
+        <section class="vehicle">
+            <img src="../images/VehiculeC13.png" alt="Le Chinook 13 sur la digue, face à la mer du Nord" width="1170" height="878" loading="lazy">
+            <div class="vehicle-text prose">
+                <h2>Le véhicule</h2>
+                <h3>Une propulsion entièrement mécanique</h3>
+                <p>Le Chinook tire son énergie d'un vent de face qui entraîne l'éolienne. Le couple ainsi généré est transféré par différents boitiers d'engrenages et arbres de transmission à une transmission à planétaires de 14&nbsp;rapports qui permet de décupler l'énergie transférée aux roues.</p>
+                <h3>Des systèmes qui s'ajustent au vent</h3>
+                <p>La rotation de l'éolienne, le calage des pales et le changement de vitesse sont asservis pour obtenir la meilleure performance possible en fonction des données récoltées par les différents capteurs installés sur le véhicule.</p>
+                <h3>Des données en temps réel</h3>
+                <p>Toutes les données reçues et générées sont transférées via un CANBUS au cerveau de la voiture, la boite noire Chinook. Elles sont ensuite acheminées en temps réel à une station fixe qui permet de voir les performances du véhicule et de modifier certains paramètres en cas d'urgence.</p>
+                <a href="index-v4.html#fonctionnement" class="more">Voir le trajet de l'énergie</a>
+            </div>
+        </section>
+
+        <!-- ===================== LA COURSE ===================== -->
+        <section class="wheel">
+            <img src="../images/CompetitionC12Loin.jpg" alt="La piste de Den Helder, au bord de la mer, avec trois voitures éoliennes au loin" width="1100" height="733" loading="lazy">
+            <div class="wheel-text">
+                <h2>La course</h2>
+                <p>La course Racing Aeolus, organisée par la fondation néerlandaise Wind Energy Events, se tient chaque année au mois d'août à Den Helder, sur la rive de la mer du Nord.</p>
+                <p>Pour être en mesure de participer, les équipes doivent avoir un véhicule répondant à un cahier des charges très précis.</p>
+                <div class="actions">
+                    <a href="index-v4.html#course" class="btn">Essayer la simulation</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== LES ÉPREUVES ===================== -->
+        <section class="band">
+            <h2>Trois façons de gagner</h2>
+            <ul class="steps events">
+                <li>
+                    <h3>L'épreuve principale</h3>
+                    <p class="num">600&nbsp;m</p>
+                    <p>La piste doit être parcourue en un minimum de temps, avec comme seule énergie un vent soufflant face au véhicule. Le but&nbsp;: atteindre le meilleur ratio entre la vitesse moyenne du véhicule et celle du vent.</p>
+                </li>
+                <li>
+                    <h3>L'épreuve d'accélération</h3>
+                    <p class="num">100&nbsp;m</p>
+                    <p>Communément appelée «&nbsp;drag race&nbsp;», elle récompense l'équipe dont le véhicule démarre sans aucune poussée et franchit la distance le plus rapidement possible.</p>
+                </li>
+                <li>
+                    <h3>Le prix Gérard Broers</h3>
+                    <p class="num">Innovation</p>
+                    <p>Il est attribué au véhicule jugé le plus innovant.</p>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- ===================== APPEL ET PIED DE PAGE ===================== -->
+    <footer class="band foot">
+        <h2>Embarque avec nous</h2>
+        <div class="doors">
+            <a href="../ancien-site/contribuer.html"><strong>Tu étudies à l'ÉTS</strong> Rejoins l'équipe</a>
+            <a href="../ancien-site/contact.html"><strong>Vous êtes une entreprise</strong> Devenez partenaire</a>
+        </div>
+        <nav aria-label="Pied de page">
+            <a href="a-propos.html">À propos</a>
+            <a href="../ancien-site/equipe.html">L'équipe</a>
+            <a href="../ancien-site/vehicules.html">Les véhicules</a>
+            <a href="../ancien-site/photos.html">Photos</a>
+            <a href="../ancien-site/videos.html">Vidéos</a>
+            <a href="../ancien-site/partenaires.html">Partenaires</a>
+            <a href="../ancien-site/contact.html">Contact</a>
+            <a href="../ancien-site/en/about.html" lang="en" hreflang="en">English</a>
+        </nav>
+        <p>© 2026 Chinook ÉTS, École de technologie supérieure, Montréal</p>
+    </footer>
+</body>
+</html>

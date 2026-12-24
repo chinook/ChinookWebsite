@@ -31,7 +31,7 @@ const TEXTES = {
 }
 
 /* ======== Bannière : lignes de vent qui se resserrent dans le diffuseur ======== */
-{
+if (document.getElementById("hero-wind")) {
     // Position du diffuseur dans la photo, en fraction de sa largeur et de sa hauteur
     const DIFFUSEUR = { x: 0.645, y: 0.31, r: 0.25 };
     const NB = 64;
@@ -134,7 +134,7 @@ const TEXTES = {
 }
 
 /* ======== Simulateur : 600 m face au vent ======== */
-{
+if (document.getElementById("track")) {
     const DISTANCE = 600;      // mètres
     const ACCELERE = 18;       // la course est jouée 18 fois plus vite
     const vent = document.getElementById("wind");

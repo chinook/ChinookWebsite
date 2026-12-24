@@ -14,7 +14,7 @@ Ouvrir dans un navigateur :
 
 | Emplacement | Contenu |
 |---|---|
-| `nouveau-site/` | Nouvelle page d'accueil, avec son CSS et son JavaScript |
+| `nouveau-site/` | Pages refaites dans le nouveau style, avec leur CSS et leur JavaScript |
 | `ancien-site/` | Toutes les pages du site d'origine, avec leur CSS |
 | `images/` | Photos et logo, partagés par les deux sites |
 | `images/sponsors/` | Logos des partenaires |

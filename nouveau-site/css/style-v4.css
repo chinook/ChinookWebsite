@@ -49,7 +49,7 @@ a {color: inherit;}
 .top-logo img {width: 178px; filter: brightness(0) invert(1); transition: filter 0.25s;}
 .menu {display: flex; align-items: center; gap: clamp(14px, 1.9vw, 30px); font-size: 15px; font-weight: 500;}
 .menu a:not(.btn) {padding: 10px 0; text-decoration: none; text-underline-offset: 7px; text-decoration-thickness: 2px;}
-.menu a:not(.btn):hover {text-decoration: underline;}
+.menu a:not(.btn):hover, .menu a[aria-current] {text-decoration: underline;}
 .menu-btn {display: none; min-height: 44px; padding: 8px 18px; border: 2px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 600 16px var(--text); cursor: pointer;}
 .top.solid {padding-block: 8px; background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line);}
 .top.solid .top-logo img {filter: none;}
@@ -161,6 +161,35 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .foot nav a:hover {text-decoration: underline; text-underline-offset: 6px;}
 .foot p {margin-top: 20px; font-size: 14px; color: #c3cbd4;}
 
+/* ======== Pages intérieures ======== */
+
+/* Titre posé au-dessus de l'équipe, sur une photo pleine largeur */
+.page-head {position: relative; min-height: min(100svh, 66vw); overflow: hidden; background: var(--sky); color: #fff;}
+.page-head > img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%;}
+/* Le dégradé s'arrête avant les visages */
+.page-head::after {content: ""; position: absolute; inset: 0; background: radial-gradient(62% 38% at 22% 6%, rgb(8 26 60 / 0.62) 55%, transparent), linear-gradient(rgb(8 26 60 / 0.92), rgb(8 26 60 / 0.72) 22%, transparent 46%);}
+.page-head-text {position: relative; z-index: 1; padding: clamp(92px, 7vw, 130px) var(--side) 0;}
+.page-head-text p {max-width: 40em; margin-top: 18px; font-size: clamp(17px, 1.3vw, 20px); font-weight: 500;}
+
+/* Texte courant */
+.two-cols {display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px clamp(24px, 5vw, 80px);}
+.prose p {max-width: 40em; color: var(--soft);}
+.prose p + p {margin-top: 18px;}
+.prose .prose-lead {color: var(--ink); font-size: clamp(20px, 1.7vw, 25px); font-weight: 500; line-height: 1.45;}
+
+/* Le véhicule */
+.vehicle {display: grid; grid-template-columns: 1.1fr 1fr; background: var(--pale);}
+.vehicle > img {width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%;}
+.vehicle-text {align-self: center; padding: clamp(48px, 5vw, 88px) var(--side) clamp(48px, 5vw, 88px) clamp(24px, 5vw, 80px);}
+.vehicle-text h3 {margin: 28px 0 6px;}
+.vehicle-text p {color: var(--ink);}
+.vehicle-text .more {margin-top: 18px;}
+
+/* Les épreuves */
+.wheel-text p + p {margin-top: 14px;}
+.events {grid-template-columns: repeat(3, 1fr); margin-top: clamp(36px, 4vw, 60px);}
+.events .num {margin: 10px 0 12px; color: var(--sky);}
+
 /* ======== Menu compact ======== */
 
 @media (max-width: 1180px) {
@@ -169,6 +198,12 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .menu.open {display: flex;}
     .menu a:not(.btn) {padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 17px;}
     .menu .btn {margin-top: 20px;}
+
+    /* Page À propos : le titre passe au-dessus de la photo, montrée en entier */
+    .page-head {min-height: 0;}
+    .page-head::after {display: none;}
+    .page-head-text {padding: 108px var(--side) 36px;}
+    .page-head > img {position: static; height: auto;}
 }
 
 /* ======== Tablette et mobile ======== */
@@ -180,7 +215,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .hero-text {width: auto; box-sizing: border-box; padding: 104px var(--side) 0;}
     .hero-photo {position: static; order: 2; height: auto; aspect-ratio: 1 / 1; margin-top: -10px; object-position: 62% 50%; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%);}
 
-    .race-intro, .wheel, .team-text, .doors {grid-template-columns: minmax(0, 1fr);}
+    .race-intro, .wheel, .team-text, .doors, .two-cols, .vehicle, .events {grid-template-columns: minmax(0, 1fr);}
     .race-controls {grid-template-columns: 1fr;}
     .race-buttons .btn {flex: 1 1 0; padding-inline: 12px;}
     #race-pause {min-width: 0;}
@@ -191,6 +226,8 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .lane-data strong {display: inline; font-size: 20px;}
     .lane-data span {display: block; font-size: 14px;}
     .wheel img {order: 0; aspect-ratio: 5 / 4;}
+    .vehicle > img {aspect-ratio: 4 / 3;}
+    .vehicle-text {padding: 48px var(--side) 56px;}
     .wheel-text {padding: 48px var(--side) 56px;}
     .team > img {aspect-ratio: 5 / 4;}
     .result {grid-template-columns: 1fr 1fr; align-items: start;}
@@ -200,7 +237,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .drawing .tags {display: none;}
     .drawing .line {stroke-width: 4;}
     .drawing .faint {stroke-width: 2;}
-    .steps {grid-template-columns: 1fr 1fr;}
+    .steps:not(.events) {grid-template-columns: 1fr 1fr;}
     .logos {grid-template-columns: repeat(6, 1fr); gap: 32px 16px;}
     .logos li {grid-column: span 2;}
     .logos .xl {grid-column: span 3;}
@@ -214,7 +251,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 }
 
 @media (max-width: 560px) {
-    .steps {grid-template-columns: 1fr;}
+    .steps:not(.events) {grid-template-columns: 1fr;}
     .drawing {width: 118%; max-width: none; margin-left: -14%;}
 }
 
