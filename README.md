@@ -16,7 +16,7 @@ Ouvrir `index.html` dans un navigateur.
 | `css/style.css` | Style commun à toutes les pages |
 | `images/` | Photos et logo du club |
 | `images/sponsors/` | Logos des partenaires |
-| `index-v4.html` | Nouvelle page d'accueil proposée, avec `css/style-v4.css` et `js/accueil-v4.js` |
+| `index-v4.html`, `en/index-v4.html` | Nouvelle page d'accueil proposée, avec `css/style-v4.css` et `js/accueil-v4.js` |
 
 ## Modifier le site
 

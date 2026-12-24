@@ -2,6 +2,12 @@
 
 const calme = matchMedia("(prefers-reduced-motion: reduce)");
 
+/* Textes modifiés par le script, selon la langue de la page (<html lang="...">) */
+const TEXTES = {
+    fr: { nombres: "fr-CA", menu: "Menu", fermer: "Fermer", pause: "Pause", reprendre: "Reprendre", en: "en" },
+    en: { nombres: "en-CA", menu: "Menu", fermer: "Close", pause: "Pause", reprendre: "Resume", en: "in" }
+}[document.documentElement.lang === "en" ? "en" : "fr"];
+
 /* ======== En-tête : fond blanc dès qu'on défile, menu mobile ======== */
 {
     const top = document.getElementById("top");
@@ -12,7 +18,7 @@ const calme = matchMedia("(prefers-reduced-motion: reduce)");
     const ouvrir = (oui) => {
         menu.classList.toggle("open", oui);
         btn.setAttribute("aria-expanded", oui);
-        btn.textContent = oui ? "Fermer" : "Menu";
+        btn.textContent = oui ? TEXTES.fermer : TEXTES.menu;
         maj();
     };
 
@@ -154,8 +160,8 @@ const calme = matchMedia("(prefers-reduced-motion: reduce)");
         sortie.textContent = `${kmh}\u00a0km/h`;
         for (const c of couloirs) {
             const v = kmh * c.ratio;
-            c.vitesse.textContent = `${v.toLocaleString("fr-CA", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}\u00a0km/h`;
-            c.temps.textContent = `600\u00a0m en ${Math.round(DISTANCE / (v / 3.6))}\u00a0s`;
+            c.vitesse.textContent = `${v.toLocaleString(TEXTES.nombres, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}\u00a0km/h`;
+            c.temps.textContent = `600\u00a0m ${TEXTES.en} ${Math.round(DISTANCE / (v / 3.6))}\u00a0s`;
         }
     };
 
@@ -165,7 +171,7 @@ const calme = matchMedia("(prefers-reduced-motion: reduce)");
     const changer = (nouveau) => {
         etat = nouveau;
         pause.disabled = etat === "arret";
-        pause.textContent = etat === "pause" ? "Reprendre" : "Pause";
+        pause.textContent = etat === "pause" ? TEXTES.reprendre : TEXTES.pause;
     };
 
     const arreter = () => {
