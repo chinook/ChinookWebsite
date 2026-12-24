@@ -176,6 +176,10 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .page-head-right::after {background: radial-gradient(60% 40% at 76% 6%, rgb(8 26 60 / 0.6) 50%, transparent), linear-gradient(rgb(8 26 60 / 0.75), transparent 40%);}
 .page-head-right .page-head-text {padding-left: 50vw;}
 
+/* Variante : gros plan sur l'éolienne (la photo source est assez grande pour rester nette) */
+.page-head-zoom > img {inset: auto; left: -30%; top: -5%; width: 150%; max-width: none; height: auto; min-height: 105%;}
+.page-head-zoom .page-head-text p {max-width: 25em;}
+
 /* Texte courant */
 .two-cols {display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px clamp(24px, 5vw, 80px);}
 .prose p {max-width: 40em; color: var(--soft);}
@@ -206,6 +210,32 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .people h3 {margin-top: 14px; font-size: 20px;}
 .people p {color: var(--soft);}
 
+/* Les véhicules : graphique de l'efficacité */
+.prose h2 + p {margin-top: 22px;}
+.chart {margin: 0;}
+.chart figcaption {font-weight: 600;}
+.chart-bars {position: relative; margin-top: 18px; padding-top: 34px;}
+.chart ul {display: grid; gap: 18px; padding: 0; list-style: none;}
+.chart span {display: block; margin-bottom: 6px; font: 600 19px/1.2 var(--title);}
+.chart small {margin-left: 6px; color: var(--soft); font: 400 15px var(--text);}
+.chart b {display: block; padding: 9px 14px; background: var(--sky); color: #fff; font: 600 24px/1.2 var(--title); text-align: left;}
+.chart li:last-child b {background: var(--orange); color: var(--carbon);}
+.chart-wind {position: absolute; inset: 0 auto 0 0; z-index: 1; width: 83.333%; border-right: 2px dashed var(--ink); padding-right: 10px; font-size: 15px; font-weight: 600; text-align: right; pointer-events: none;}
+
+/* Les véhicules : une section par prototype. Les photos ne dépassent pas 622 px, la taille de la plus petite. */
+.ride {display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(28px, 5vw, 80px); align-items: center;}
+.ride > img {width: 100%; max-width: 622px;}
+.ride > img[height="1139"] {max-width: 440px; justify-self: center;}
+.ride-tint {background: var(--pale);}
+.ride-flip > img {order: 2; justify-self: end;}
+.ride h2 small {margin-left: 10px; color: var(--sky); font-size: 0.55em;}
+.ride-tint p {color: var(--ink);}
+.stats {display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0 4px; padding: 0; list-style: none;}
+.stats li {max-width: 10em; font-size: 15px; line-height: 1.35;}
+.stats strong {display: block; font: 600 clamp(30px, 2.900vw, 42px)/1.15 var(--title); font-stretch: 112%; color: var(--sky);}
+.stats sup {font-size: 0.55em; line-height: 0;}
+.stats + p {margin-top: 18px;}
+
 /* ======== Menu compact ======== */
 
 @media (max-width: 1180px) {
@@ -219,7 +249,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .page-head {min-height: 0;}
     .page-head::after {display: none;}
     .page-head-text, .page-head-right .page-head-text {padding: 108px var(--side) 36px;}
-    .page-head > img {position: static; height: auto;}
+    .page-head > img {position: static; width: 100%; height: auto; min-height: 0;}
 }
 
 /* ======== Tablette et mobile ======== */
@@ -231,7 +261,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .hero-text {width: auto; box-sizing: border-box; padding: 104px var(--side) 0;}
     .hero-photo {position: static; order: 2; height: auto; aspect-ratio: 1 / 1; margin-top: -10px; object-position: 62% 50%; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%);}
 
-    .race-intro, .wheel, .team-text, .doors, .two-cols, .vehicle, .events {grid-template-columns: minmax(0, 1fr);}
+    .race-intro, .wheel, .team-text, .doors, .two-cols, .vehicle, .events, .ride {grid-template-columns: minmax(0, 1fr);}
     .race-controls {grid-template-columns: 1fr;}
     .race-buttons .btn {flex: 1 1 0; padding-inline: 12px;}
     #race-pause {min-width: 0;}
@@ -255,6 +285,8 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .drawing .faint {stroke-width: 2;}
     .steps:not(.events) {grid-template-columns: 1fr 1fr;}
     .people {grid-template-columns: repeat(3, 1fr);}
+    .ride-flip > img {order: 0; justify-self: start;}
+    .ride > img[height="1139"] {justify-self: start;}
     .logos {grid-template-columns: repeat(6, 1fr); gap: 32px 16px;}
     .logos li {grid-column: span 2;}
     .logos .xl {grid-column: span 3;}
