@@ -171,6 +171,11 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .page-head-text {position: relative; z-index: 1; padding: clamp(92px, 7vw, 130px) var(--side) 0;}
 .page-head-text p {max-width: 40em; margin-top: 18px; font-size: clamp(17px, 1.3vw, 20px); font-weight: 500;}
 
+/* Variante : titre à droite, quand l'éolienne occupe la gauche de la photo */
+.page-head-right > img {object-position: 50% 8%;}
+.page-head-right::after {background: radial-gradient(60% 40% at 76% 6%, rgb(8 26 60 / 0.6) 50%, transparent), linear-gradient(rgb(8 26 60 / 0.75), transparent 40%);}
+.page-head-right .page-head-text {padding-left: 50vw;}
+
 /* Texte courant */
 .two-cols {display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px clamp(24px, 5vw, 80px);}
 .prose p {max-width: 40em; color: var(--soft);}
@@ -190,6 +195,17 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .events {grid-template-columns: repeat(3, 1fr); margin-top: clamp(36px, 4vw, 60px);}
 .events .num {margin: 10px 0 12px; color: var(--sky);}
 
+/* L'équipe */
+.prose .btn {margin-top: 28px;}
+.disciplines {margin-top: clamp(48px, 5vw, 80px);}
+.members {background: var(--pale);}
+.people {display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 3vw, 44px) clamp(14px, 2vw, 28px); margin-top: clamp(32px, 4vw, 56px); padding: 0; list-style: none;}
+.people img, .no-photo {display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover;}
+/* En attendant la photo : l'hélice du logo sur fond bleu */
+.no-photo {background: var(--sky) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' stroke='white' stroke-opacity='.55' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M50 56V8M46 62 8 86M54 62l38 24'/%3E%3C/svg%3E") center / 46% no-repeat;}
+.people h3 {margin-top: 14px; font-size: 20px;}
+.people p {color: var(--soft);}
+
 /* ======== Menu compact ======== */
 
 @media (max-width: 1180px) {
@@ -202,7 +218,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     /* Page À propos : le titre passe au-dessus de la photo, montrée en entier */
     .page-head {min-height: 0;}
     .page-head::after {display: none;}
-    .page-head-text {padding: 108px var(--side) 36px;}
+    .page-head-text, .page-head-right .page-head-text {padding: 108px var(--side) 36px;}
     .page-head > img {position: static; height: auto;}
 }
 
@@ -238,6 +254,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .drawing .line {stroke-width: 4;}
     .drawing .faint {stroke-width: 2;}
     .steps:not(.events) {grid-template-columns: 1fr 1fr;}
+    .people {grid-template-columns: repeat(3, 1fr);}
     .logos {grid-template-columns: repeat(6, 1fr); gap: 32px 16px;}
     .logos li {grid-column: span 2;}
     .logos .xl {grid-column: span 3;}
@@ -252,6 +269,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 
 @media (max-width: 560px) {
     .steps:not(.events) {grid-template-columns: 1fr;}
+    .people {grid-template-columns: 1fr 1fr;}
     .drawing {width: 118%; max-width: none; margin-left: -14%;}
 }
 
