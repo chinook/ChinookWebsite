@@ -5,21 +5,26 @@ HTML, CSS et un peu de JavaScript, sans framework ni installation.
 
 ## Voir le site
 
-Ouvrir `index.html` dans un navigateur.
+Ouvrir dans un navigateur :
+
+- **Nouveau site :** `nouveau-site/index-v4.html`
+- **Ancien site :** `ancien-site/index.html`
 
 ## Structure
 
 | Emplacement | Contenu |
 |---|---|
-| `*.html` | Pages en français |
-| `en/` | Pages en anglais |
-| `css/style.css` | Style commun à toutes les pages |
-| `images/` | Photos et logo du club |
+| `nouveau-site/` | Nouvelle page d'accueil, avec son CSS et son JavaScript |
+| `ancien-site/` | Toutes les pages du site d'origine, avec leur CSS |
+| `images/` | Photos et logo, partagés par les deux sites |
 | `images/sponsors/` | Logos des partenaires |
-| `index-v4.html`, `en/index-v4.html` | Nouvelle page d'accueil proposée, avec `css/style-v4.css` et `js/accueil-v4.js` |
+
+Dans chaque site, les pages en anglais sont dans `en/`.
 
 ## Modifier le site
 
 - Faire chaque changement de contenu en français **et** en anglais.
 - L'en-tête et le pied de page sont copiés dans chaque page : un changement de menu se fait partout.
-- Dans `en/`, le chemin des images commence par `../images/`.
+- Le chemin des images commence par `../images/`, ou `../../images/` dans `en/`.
+- Les liens du nouveau site mènent aux pages de l'ancien. Les changer quand une page est refaite dans `nouveau-site/`.
+- Publier le dépôt au complet : les deux sites utilisent `images/` à la racine.
