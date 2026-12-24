@@ -30,6 +30,53 @@ const TEXTES = {
     maj();
 }
 
+/* ======== Changement de langue : on reste à la même place dans la page ======== */
+/* La place est notée en « section + fraction de cette section », car les textes n'ont pas la même
+   longueur dans les deux langues. Les deux versions doivent donc garder les mêmes sections. */
+{
+    const MENU = 62;   // hauteur du menu fixe, en pixels
+    const sections = [...document.querySelectorAll("main > section, footer")];
+    const finDePage = () => document.documentElement.scrollHeight - innerHeight;
+
+    // Au clic : ajoute la place actuelle au lien, par exemple #place=3-0.4210
+    for (const lien of document.querySelectorAll("a[hreflang]")) {
+        lien.addEventListener("click", () => {
+            const adresse = lien.href.split("#")[0];
+            if (scrollY < 10) { lien.href = adresse; return; }
+            if (scrollY > finDePage() - 10) { lien.href = `${adresse}#place=fin`; return; }
+            let i = sections.findIndex((el) => el.getBoundingClientRect().bottom > MENU);
+            if (i < 0) i = sections.length - 1;
+            const r = sections[i].getBoundingClientRect();
+            lien.href = `${adresse}#place=${i}-${Math.max((MENU - r.top) / r.height, 0).toFixed(4)}`;
+        });
+    }
+
+    // À l'arrivée : retrouve la place, puis nettoie l'adresse
+    const place = location.hash.match(/^#place=(?:(fin)|(\d+)-([\d.]+))$/);
+    if (place) {
+        const aller = () => {
+            const el = sections[Number(place[2])];
+            let y = finDePage();
+            if (!place[1] && el) {
+                const r = el.getBoundingClientRect();
+                y = scrollY + r.top + r.height * Number(place[3]) - MENU;
+            }
+            scrollTo({ top: y, behavior: "instant" });
+        };
+        history.replaceState(null, "", location.pathname + location.search);
+        aller();
+
+        // Les polices et les images peuvent décaler la page : on se replace, sauf si le visiteur a bougé
+        let bouge = false;
+        for (const evt of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+            addEventListener(evt, () => { bouge = true; }, { once: true, passive: true });
+        }
+        const replacer = () => { if (!bouge) aller(); };
+        document.fonts.ready.then(replacer);
+        addEventListener("load", replacer, { once: true });
+    }
+}
+
 /* ======== Bannière : lignes de vent qui se resserrent dans le diffuseur ======== */
 if (document.getElementById("hero-wind")) {
     // Position du diffuseur dans la photo, en fraction de sa largeur et de sa hauteur

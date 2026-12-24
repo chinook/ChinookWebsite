@@ -23,7 +23,7 @@ Dans chaque site, les pages en anglais sont dans `en/`.
 
 ## Modifier le site
 
-- Faire chaque changement de contenu en français **et** en anglais.
+- Faire chaque changement de contenu en français **et** en anglais. Garder les mêmes sections, dans le même ordre : le changement de langue s'en sert pour rester à la même place.
 - L'en-tête et le pied de page sont copiés dans chaque page : un changement de menu se fait partout.
 - Le chemin des images commence par `../images/`, ou `../../images/` dans `en/`.
 - Les liens du nouveau site mènent aux pages de l'ancien. Les changer quand une page est refaite dans `nouveau-site/`.
