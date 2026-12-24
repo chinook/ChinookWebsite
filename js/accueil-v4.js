@@ -134,6 +134,7 @@ const calme = matchMedia("(prefers-reduced-motion: reduce)");
     const vent = document.getElementById("wind");
     const sortie = document.getElementById("wind-out");
     const bouton = document.getElementById("race-go");
+    const pause = document.getElementById("race-pause");
     const couloirs = [...document.querySelectorAll("#track .lane")].map((el) => ({
         ratio: Number(el.dataset.ratio),
         coureur: el.querySelector(".runner"),
@@ -158,23 +159,54 @@ const calme = matchMedia("(prefers-reduced-motion: reduce)");
         }
     };
 
-    const arreter = () => { cancelAnimationFrame(anim); placer(1); };
+    let part = 1, avant = 0;       // part = 1 : course terminée
+    let etat = "arret";            // "arret", "course" ou "pause"
+
+    const changer = (nouveau) => {
+        etat = nouveau;
+        pause.disabled = etat === "arret";
+        pause.textContent = etat === "pause" ? "Reprendre" : "Pause";
+    };
+
+    const arreter = () => {
+        cancelAnimationFrame(anim);
+        part = 1;
+        placer(part);
+        changer("arret");
+    };
+
+    const pas = (t) => {
+        const duree = DISTANCE / (Number(vent.value) * MEILLEUR / 3.6) / ACCELERE * 1000;
+        part = Math.min(part + Math.max(t - avant, 0) / duree, 1);
+        avant = t;
+        placer(part);
+        if (part < 1) anim = requestAnimationFrame(pas);
+        else changer("arret");
+    };
+
+    const rouler = () => {
+        cancelAnimationFrame(anim);
+        avant = performance.now();
+        changer("course");
+        anim = requestAnimationFrame(pas);
+    };
 
     const lancer = () => {
+        if (calme.matches) { arreter(); return; }
+        part = 0;
+        placer(part);
+        rouler();
+    };
+
+    const basculer = () => {
+        if (etat === "pause") { rouler(); return; }
         cancelAnimationFrame(anim);
-        if (calme.matches) { placer(1); return; }
-        const duree = DISTANCE / (Number(vent.value) * MEILLEUR / 3.6) / ACCELERE * 1000;
-        const debut = performance.now();
-        const pas = (t) => {
-            const part = Math.min(Math.max(t - debut, 0) / duree, 1);
-            placer(part);
-            if (part < 1) anim = requestAnimationFrame(pas);
-        };
-        anim = requestAnimationFrame(pas);
+        changer("pause");
     };
 
     vent.addEventListener("input", () => { arreter(); calculer(); });
     bouton.addEventListener("click", lancer);
+    pause.addEventListener("click", basculer);
     calculer();
     placer(1);
 }

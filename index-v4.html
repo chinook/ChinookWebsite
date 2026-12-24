@@ -88,7 +88,10 @@
             <div class="race-controls">
                 <label for="wind">Vent de face <output id="wind-out" for="wind">30 km/h</output></label>
                 <input type="range" id="wind" min="10" max="50" step="1" value="30">
-                <button type="button" class="btn" id="race-go">Lancer la course</button>
+                <div class="race-buttons">
+                    <button type="button" class="btn" id="race-go">Lancer la course</button>
+                    <button type="button" class="btn btn-line" id="race-pause" disabled>Pause</button>
+                </div>
             </div>
 
             <!-- data-ratio = efficacité obtenue en compétition -->
