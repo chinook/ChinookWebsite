@@ -169,7 +169,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 /* Le dégradé s'arrête avant les visages */
 .page-head::after {content: ""; position: absolute; inset: 0; background: radial-gradient(62% 38% at 22% 6%, rgb(8 26 60 / 0.62) 55%, transparent), linear-gradient(rgb(8 26 60 / 0.92), rgb(8 26 60 / 0.72) 22%, transparent 46%);}
 .page-head-text {position: relative; z-index: 1; padding: clamp(92px, 7vw, 130px) var(--side) 0;}
-.page-head-text p {max-width: 40em; margin-top: 18px; font-size: clamp(17px, 1.3vw, 20px); font-weight: 500;}
+.page-head-text p {margin-top: 18px; font-size: clamp(17px, 1.3vw, 20px); font-weight: 500;}
 
 /* Variante : titre à droite, quand l'éolienne occupe la gauche de la photo */
 .page-head-right > img {object-position: 50% 8%;}
@@ -179,6 +179,11 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 /* Variante : gros plan sur l'éolienne (la photo source est assez grande pour rester nette) */
 .page-head-zoom > img {inset: auto; left: -30%; top: -5%; width: 150%; max-width: none; height: auto; min-height: 105%;}
 .page-head-zoom .page-head-text p {max-width: 25em;}
+
+/* Variante : la photo remplit l'écran et c'est le haut qui est rogné, pour toujours voir le bas (le bateau) */
+.page-head-full {min-height: min(100svh, 66.6vw);}
+.page-head-full > img {object-position: 50% 100%;}
+.page-head-full::after {background: linear-gradient(rgb(8 26 60 / 0.7), rgb(8 26 60 / 0.35) 16%, transparent 34%);}
 
 /* Texte courant */
 .two-cols {display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px clamp(24px, 5vw, 80px);}
@@ -224,10 +229,11 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 
 /* Les véhicules : une section par prototype. Les photos ne dépassent pas 622 px, la taille de la plus petite. */
 .ride {display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(28px, 5vw, 80px); align-items: center;}
-.ride > img {width: 100%; max-width: 622px;}
+.ride > img, .ride > .no-photo {width: 100%; max-width: 622px;}
+.ride > .no-photo {aspect-ratio: 3 / 2; background-size: auto 56%;}
 .ride > img[height="1139"] {max-width: 440px; justify-self: center;}
 .ride-tint {background: var(--pale);}
-.ride-flip > img {order: 2; justify-self: end;}
+.ride-flip > img, .ride-flip > .no-photo {order: 2; justify-self: end;}
 .ride h2 small {margin-left: 10px; color: var(--sky); font-size: 0.55em;}
 .ride-tint p {color: var(--ink);}
 .stats {display: flex; flex-wrap: wrap; gap: 14px 36px; margin: 22px 0 4px; padding: 0; list-style: none;}
@@ -285,7 +291,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .drawing .faint {stroke-width: 2;}
     .steps:not(.events) {grid-template-columns: 1fr 1fr;}
     .people {grid-template-columns: repeat(3, 1fr);}
-    .ride-flip > img {order: 0; justify-self: start;}
+    .ride-flip > img, .ride-flip > .no-photo {order: 0; justify-self: start;}
     .ride > img[height="1139"] {justify-self: start;}
     .logos {grid-template-columns: repeat(6, 1fr); gap: 32px 16px;}
     .logos li {grid-column: span 2;}
