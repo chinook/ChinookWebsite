@@ -142,8 +142,11 @@ const calme = matchMedia("(prefers-reduced-motion: reduce)");
     }));
     let anim = 0;
 
-    // part = fraction des 600 m déjà parcourue par le vent
-    const placer = (part) => couloirs.forEach((c) => c.coureur.style.setProperty("--p", part * c.ratio));
+    // La course s'arrête quand le plus rapide franchit la ligne (le Chinook 13 bat le vent)
+    const MEILLEUR = Math.max(...couloirs.map((c) => c.ratio));
+
+    // part = fraction des 600 m déjà parcourue par le plus rapide
+    const placer = (part) => couloirs.forEach((c) => c.coureur.style.setProperty("--p", part * c.ratio / MEILLEUR));
 
     const calculer = () => {
         const kmh = Number(vent.value);
@@ -160,7 +163,7 @@ const calme = matchMedia("(prefers-reduced-motion: reduce)");
     const lancer = () => {
         cancelAnimationFrame(anim);
         if (calme.matches) { placer(1); return; }
-        const duree = DISTANCE / (Number(vent.value) / 3.6) / ACCELERE * 1000;
+        const duree = DISTANCE / (Number(vent.value) * MEILLEUR / 3.6) / ACCELERE * 1000;
         const debut = performance.now();
         const pas = (t) => {
             const part = Math.min(Math.max(t - debut, 0) / duree, 1);
