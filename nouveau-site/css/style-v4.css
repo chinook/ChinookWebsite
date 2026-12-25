@@ -185,6 +185,9 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .page-head-full > img {object-position: 50% 100%;}
 .page-head-full::after {background: linear-gradient(rgb(8 26 60 / 0.7), rgb(8 26 60 / 0.35) 16%, transparent 34%);}
 
+/* Variante : gros plan sur les logos de la coque (page Partenaires) */
+.page-head-logos > img {inset: auto; left: -33%; bottom: -5%; width: 150%; max-width: none; height: auto; min-height: 105%;}
+
 /* Texte courant */
 .two-cols {display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px clamp(24px, 5vw, 80px);}
 .prose p {max-width: 40em; color: var(--soft);}
@@ -242,6 +245,20 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .stats sup {font-size: 0.55em; line-height: 0;}
 .stats + p {margin-top: 18px;}
 
+/* Partenaires : les logos rapetissent de Platine à Bronze */
+.tier {display: grid; grid-template-columns: 9em 1fr; gap: 24px clamp(24px, 4vw, 64px); align-items: center; padding: 36px 0; border-top: 3px solid var(--rang);}
+.two-cols + .tier {margin-top: clamp(48px, 5vw, 80px);}
+.tier h3 {font-size: clamp(26px, 2.2vw, 32px);}
+.tier ul {display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px clamp(20px, 3vw, 48px); align-items: center; padding: 0; list-style: none;}
+/* brightness efface le fond gris très pâle de certains fichiers */
+.tier img {width: 100%; height: var(--haut); object-fit: contain; filter: brightness(1.06);}
+.tier-platine {--rang: #92b7ca; --haut: 200px;}
+.tier-or {--rang: #d4af37; --haut: 140px;}
+.tier-argent {--rang: #b4b6ba; --haut: 96px;}
+.tier-bronze {--rang: #b9773f; --haut: 72px;}
+.tier-platine ul {grid-template-columns: 1fr;}
+.tier-or ul {grid-template-columns: repeat(3, 1fr);}
+
 /* Contact */
 .contact h3 {margin-bottom: 10px;}
 .contact p {color: var(--ink); font-size: 18px;}
@@ -276,7 +293,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .hero-text {width: auto; box-sizing: border-box; padding: 104px var(--side) 0;}
     .hero-photo {position: static; order: 2; height: auto; aspect-ratio: 1 / 1; margin-top: -10px; object-position: 62% 50%; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%);}
 
-    .race-intro, .wheel, .team-text, .doors, .two-cols, .vehicle, .events, .ride {grid-template-columns: minmax(0, 1fr);}
+    .race-intro, .wheel, .team-text, .doors, .two-cols, .vehicle, .events, .ride, .tier {grid-template-columns: minmax(0, 1fr);}
     .race-controls {grid-template-columns: 1fr;}
     .race-buttons .btn {flex: 1 1 0; padding-inline: 12px;}
     #race-pause {min-width: 0;}
@@ -315,6 +332,9 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 }
 
 @media (max-width: 560px) {
+    .tier-argent ul, .tier-bronze ul {grid-template-columns: 1fr 1fr;}
+    .tier-or {--haut: 84px;}
+    .tier-platine {--haut: 160px;}
     .steps:not(.events) {grid-template-columns: 1fr;}
     .people {grid-template-columns: 1fr 1fr;}
     .drawing {width: 118%; max-width: none; margin-left: -14%;}
