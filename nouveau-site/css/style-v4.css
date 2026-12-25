@@ -247,6 +247,9 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .contact p {color: var(--ink); font-size: 18px;}
 .contact p a {font-weight: 600; color: var(--sky); text-underline-offset: 5px; overflow-wrap: anywhere;}
 .contact .more {margin-top: 8px;}
+.social {display: flex; align-items: center; gap: 14px; width: fit-content; min-height: 48px; font-size: 18px; font-weight: 600; text-decoration: none; text-underline-offset: 5px;}
+.social svg {width: 28px; height: 28px; color: var(--sky);}
+.social:hover {color: var(--sky); text-decoration: underline;}
 
 /* ======== Menu compact ======== */
 
