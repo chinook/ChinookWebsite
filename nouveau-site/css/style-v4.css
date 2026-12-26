@@ -185,9 +185,6 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .page-head-full > img {object-position: 50% 100%;}
 .page-head-full::after {background: linear-gradient(rgb(8 26 60 / 0.7), rgb(8 26 60 / 0.35) 16%, transparent 34%);}
 
-/* Variante : gros plan sur les logos de la coque (page Partenaires) */
-.page-head-logos > img {inset: auto; left: -33%; bottom: -5%; width: 150%; max-width: none; height: auto; min-height: 105%;}
-
 /* Texte courant */
 .two-cols {display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px clamp(24px, 5vw, 80px);}
 .prose p {max-width: 40em; color: var(--soft);}
