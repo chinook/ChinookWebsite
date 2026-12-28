@@ -341,3 +341,16 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     html {scroll-behavior: auto;}
     *, *::before, *::after {animation: none !important; transition: none !important;}
 }
+
+/* ======== Transition entre les pages : la nouvelle page balaie l'ancienne, comme un coup de vent ======== */
+/* Ne marche pas en ouvrant les fichiers par double-clic : il faut un serveur. */
+
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {navigation: auto;}
+}
+
+/* Le menu reste en place pendant que la page change */
+.top {view-transition-name: menu;}
+::view-transition-old(root) {animation: none;}
+::view-transition-new(root) {animation: vent 0.6s cubic-bezier(0.7, 0, 0.2, 1) both; mix-blend-mode: normal;}
+@keyframes vent {from {clip-path: inset(0 0 0 100%);} to {clip-path: inset(0);}}
