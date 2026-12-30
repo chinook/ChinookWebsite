@@ -49,7 +49,7 @@ a {color: inherit;}
 .top-logo img {width: 178px; filter: brightness(0) invert(1); transition: filter 0.25s;}
 .menu {display: flex; align-items: center; gap: clamp(14px, 1.9vw, 30px); font-size: 15px; font-weight: 500;}
 .menu a:not(.btn) {padding: 10px 0; text-decoration: none; text-underline-offset: 7px; text-decoration-thickness: 2px;}
-.menu a:not(.btn):hover, .menu a[aria-current] {text-decoration: underline;}
+.menu a:not(.btn):hover, .menu a[aria-current]:not(.btn) {text-decoration: underline;}
 .menu-btn {display: none; min-height: 44px; padding: 8px 18px; border: 2px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 600 16px var(--text); cursor: pointer;}
 .top.solid {padding-block: 8px; background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line);}
 .top.solid .top-logo img {filter: none;}
@@ -185,6 +185,13 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .page-head-full > img {object-position: 50% 100%;}
 .page-head-full::after {background: linear-gradient(rgb(8 26 60 / 0.7), rgb(8 26 60 / 0.35) 16%, transparent 34%);}
 
+/* Variante : la photo tient dans l'écran, on coupe surtout le haut de la voile (page Contribuer) */
+.page-head-sail {min-height: min(100svh, 66.66vw);}
+.page-head-sail > img {object-position: 50% 80%;}
+/* Sombre à gauche derrière le titre, léger à droite pour garder les visages clairs */
+.page-head-sail::after {background: radial-gradient(46% 50% at 14% 12%, rgb(8 26 60 / 0.8) 40%, transparent), linear-gradient(rgb(8 26 60 / 0.8), rgb(8 26 60 / 0.5) 12%, transparent 26%);}
+.page-head-sail .page-head-text p {max-width: 21em;}
+
 /* Texte courant */
 .two-cols {display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px clamp(24px, 5vw, 80px);}
 .prose p {max-width: 40em; color: var(--soft);}
@@ -265,6 +272,20 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .social svg {width: 28px; height: 28px; color: var(--sky);}
 .social:hover {color: var(--sky); text-decoration: underline;}
 
+/* Contribuer : photo en hauteur collée au bord, texte à côté */
+.join {display: grid; grid-template-columns: 1fr 1.3fr; background: var(--pale);}
+.join > img {width: 100%; height: 100%; max-height: 900px; object-fit: cover; object-position: 50% 100%;}
+.join-text {align-self: center; padding: clamp(48px, 5vw, 88px) var(--side) clamp(48px, 5vw, 88px) clamp(24px, 5vw, 80px);}
+.join-text p {color: var(--ink);}
+.ways {padding: 0; border-bottom: 1px solid var(--line); list-style: none;}
+.ways li {padding: 20px 0; border-top: 1px solid var(--line); font: 600 clamp(26px, 2.6vw, 40px)/1.15 var(--title); font-stretch: 112%;}
+.prose .actions .btn {margin-top: 0;}
+.prose .btn-line:hover {background: var(--carbon); border-color: var(--carbon); color: #fff;}
+.follow {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 80px; padding-block: clamp(48px, 5vw, 80px);}
+.follow p {margin-top: 14px; font-size: 19px;}
+.follow-links {display: flex; flex-wrap: wrap; gap: 8px 36px;}
+.follow .social, .follow .social svg {color: #fff;}
+
 /* ======== Menu compact ======== */
 
 @media (max-width: 1180px) {
@@ -275,7 +296,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .menu .btn {margin-top: 20px;}
 
     /* Page À propos : le titre passe au-dessus de la photo, montrée en entier */
-    .page-head {min-height: 0;}
+    .page-head, .page-head-sail {min-height: 0;}
     .page-head::after {display: none;}
     .page-head-text, .page-head-right .page-head-text {padding: 108px var(--side) 36px;}
     .page-head > img {position: static; width: 100%; height: auto; min-height: 0;}
@@ -290,7 +311,7 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .hero-text {width: auto; box-sizing: border-box; padding: 104px var(--side) 0;}
     .hero-photo {position: static; order: 2; height: auto; aspect-ratio: 1 / 1; margin-top: -10px; object-position: 62% 50%; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%);}
 
-    .race-intro, .wheel, .team-text, .doors, .two-cols, .vehicle, .events, .ride, .tier {grid-template-columns: minmax(0, 1fr);}
+    .race-intro, .wheel, .join, .team-text, .doors, .two-cols, .vehicle, .events, .ride, .tier {grid-template-columns: minmax(0, 1fr);}
     .race-controls {grid-template-columns: 1fr;}
     .race-buttons .btn {flex: 1 1 0; padding-inline: 12px;}
     #race-pause {min-width: 0;}
@@ -302,7 +323,8 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
     .lane-data span {display: block; font-size: 14px;}
     .wheel img {order: 0; aspect-ratio: 5 / 4;}
     .vehicle > img {aspect-ratio: 4 / 3;}
-    .vehicle-text {padding: 48px var(--side) 56px;}
+    .join > img {max-height: none; aspect-ratio: 4 / 5;}
+    .vehicle-text, .join-text {padding: 48px var(--side) 56px;}
     .wheel-text {padding: 48px var(--side) 56px;}
     .team > img {aspect-ratio: 5 / 4;}
     .result {grid-template-columns: 1fr 1fr; align-items: start;}
