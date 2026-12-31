@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Saira:wdth,wght@100..125,500..700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style-v4.css">
+    <link rel="stylesheet" href="css/uiverse-v4.css">
     <script src="js/accueil-v4.js" defer></script>
 </head>
 <body>
@@ -42,7 +43,7 @@
                 <h1>L'équipe</h1>
                 <p>Une vingtaine d'étudiants de l'ÉTS, quatre disciplines et un même objectif&nbsp;: faire avancer une voiture contre le vent.</p>
             </div>
-            <img src="../images/GroupeWeb.jpg" alt="Dix membres de l'équipe derrière le Chinook 14, au bord de l'eau en Gaspésie" width="1709" height="1139" fetchpriority="high">
+            <img src="../images/GroupeWeb.jpg" alt="Les seize membres de l'équipe Chinook 14, assis dans les gradins de l'ÉTS" width="2560" height="1707" fetchpriority="high">
         </section>
 
         <!-- ===================== PRÉSENTATION ===================== -->
@@ -52,7 +53,7 @@
                 <div class="prose">
                     <p class="prose-lead">Chinook ÉTS réunit une vingtaine d'étudiants de disciplines variées, passionnés par l'ingénierie et convaincus de pouvoir faire progresser le développement des technologies propres.</p>
                     <p>Tous ont leur rôle à jouer dans la conception, la fabrication et l'assemblage du véhicule.</p>
-                    <a href="contribuer.html#equipe" class="btn">Rejoindre l'équipe</a>
+                    <a href="contribuer.html#equipe" class="btn btn-go"><span>Rejoindre l'équipe</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M13 5l7 7-7 7"/></svg></a>
                 </div>
             </div>
             <ul class="steps disciplines">
@@ -64,90 +65,334 @@
         </section>
 
         <!-- ===================== MEMBRES ===================== -->
-        <!-- Un bloc li par membre. Pour ajouter une photo : remplacer <span class="no-photo"></span> par
-             <img src="../images/equipe/NomDuFichier.jpg" alt="Prénom Nom" loading="lazy">. Copier ou supprimer des blocs au besoin. -->
+        <!-- Une carte recto verso par membre (un bloc li). Le nom et le rôle sont à changer au recto ET au verso.
+             Photo : remplacer <span class="no-photo"></span> par
+                 <img src="../images/equipe/NomDuFichier.jpg" alt="Prénom Nom" loading="lazy">
+             LinkedIn (facultatif) : ajouter à la fin du verso
+                 <a href="https://www.linkedin.com/in/ADRESSE">LinkedIn</a>
+             Copier ou supprimer des blocs au besoin, et faire pareil dans en/team.html. -->
         <section class="band members">
             <h2>Les membres</h2>
             <ul class="people">
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
                 <li>
-                    <span class="no-photo"></span>
-                    <h3>Prénom Nom</h3>
-                    <p>Rôle</p>
+                    <article class="flip" tabindex="0">
+                        <div class="flip-in">
+                            <div class="recto">
+                                <span class="no-photo"></span>
+                                <div class="flip-name">
+                                    <h3>Prénom Nom</h3>
+                                    <p>Rôle</p>
+                                </div>
+                            </div>
+                            <div class="verso">
+                                <img src="../images/LogoChinookGeneral.png" alt="" width="200" height="45" loading="lazy">
+                                <p class="verso-name">Prénom Nom</p>
+                                <p>Rôle</p>
+                                <p>Programme d'études</p>
+                                <p>Membre depuis 20XX</p>
+                            </div>
+                        </div>
+                    </article>
                 </li>
             </ul>
         </section>
@@ -157,8 +402,8 @@
     <footer class="band foot">
         <h2>Embarque avec nous</h2>
         <div class="doors">
-            <a href="contribuer.html#equipe"><strong>Tu étudies à l'ÉTS</strong> Rejoins l'équipe</a>
-            <a href="contact.html"><strong>Vous êtes une entreprise</strong> Devenez partenaire</a>
+            <a href="contribuer.html#equipe"><strong>Tu étudies à l'ÉTS</strong> Rejoins l'équipe<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M8 6h10v10"/></svg></a>
+            <a href="contact.html"><strong>Vous êtes une entreprise</strong> Devenez partenaire<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M8 6h10v10"/></svg></a>
         </div>
         <nav aria-label="Pied de page">
             <a href="index-v4.html">Accueil</a>
