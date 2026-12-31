@@ -1,5 +1,5 @@
 /* ======== Composants inspirés de Uiverse (uiverse.io, licence MIT), adaptés aux couleurs du Chinook ======== */
-/* Essai : chargé seulement par index-v4.html (FR et EN). Pour tout annuler, enlever le <link> de ces deux pages. */
+/* Chargé après style-v4.css par l'accueil et la page À propos (FR et EN). */
 
 /* ======== 1. Bouton principal : le carré à flèche s'étend au survol ======== */
 /* D'après adamgiebl : uiverse.io/adamgiebl/new-bird-34 */
@@ -54,3 +54,13 @@
 .doors svg {position: absolute; top: 13px; right: 13px; width: 24px; height: 24px; color: var(--carbon); transition: transform 0.3s;}
 .doors a + a svg {color: var(--sky);}
 .doors a:hover svg {transform: translate(3px, -3px);}
+
+/* ======== 5. Lien avec flèche : la ligne se trace et la flèche avance au survol ======== */
+/* D'après alexmaracinaru : uiverse.io/alexmaracinaru/empty-moose-12 */
+
+.more-go {display: inline-flex; align-items: center; gap: 10px; text-decoration: none;}
+.more-go > span {padding-bottom: 5px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat, linear-gradient(rgb(26 92 180 / 0.3), rgb(26 92 180 / 0.3)) 0 100% / 100% 2px no-repeat; transition: background-size 0.35s ease-out;}
+.more-go > svg {flex: none; width: 20px; height: 20px; margin-bottom: 5px; transition: transform 0.3s;}
+.more-go:hover, .more-go:focus-visible {color: var(--sky);}
+.more-go:hover > span, .more-go:focus-visible > span {background-size: 100% 2px, 100% 2px;}
+.more-go:hover > svg, .more-go:focus-visible > svg {transform: translateX(8px);}
