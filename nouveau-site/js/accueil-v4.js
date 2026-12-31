@@ -264,3 +264,30 @@ if (document.getElementById("track")) {
     calculer();
     placer(1);
 }
+
+/* ======== Les véhicules : la pastille de la barre suit le prototype affiché ======== */
+if (document.getElementById("rides-nav")) {
+    const liste = document.querySelector(".rides-list");
+    const pastille = liste.querySelector(".glider");
+    const liens = [...liste.querySelectorAll("a")];
+    const sections = liens.map((a) => document.querySelector(a.getAttribute("href")));
+    let actif = -2, attente = false;
+
+    const suivre = () => {
+        attente = false;
+        // Le dernier prototype dont le haut a dépassé 40 % de l'écran
+        const i = sections.findLastIndex((el) => el.getBoundingClientRect().top < innerHeight * 0.4);
+        if (i === actif) return;
+        actif = i;
+        liens.forEach((a, n) => { if (n === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+        pastille.classList.toggle("on", i >= 0);
+        if (i < 0) return;
+        pastille.style.setProperty("--rang", i);
+        // Petit écran : garde le numéro actif au milieu de la barre
+        liste.scrollTo({ left: liens[i].offsetLeft - (liste.clientWidth - liens[i].offsetWidth) / 2, behavior: calme.matches ? "auto" : "smooth" });
+    };
+    const demander = () => { if (!attente) { attente = true; requestAnimationFrame(suivre); } };
+    addEventListener("scroll", demander, { passive: true });
+    addEventListener("resize", demander);
+    suivre();
+}
