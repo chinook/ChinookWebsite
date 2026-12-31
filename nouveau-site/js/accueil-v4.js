@@ -205,6 +205,7 @@ if (document.getElementById("track")) {
     const calculer = () => {
         const kmh = Number(vent.value);
         sortie.textContent = `${kmh}\u00a0km/h`;
+        vent.style.setProperty("--niveau", (kmh - vent.min) / (vent.max - vent.min));   // barre du curseur
         for (const c of couloirs) {
             const v = kmh * c.ratio;
             c.vitesse.textContent = `${v.toLocaleString(TEXTES.nombres, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}\u00a0km/h`;

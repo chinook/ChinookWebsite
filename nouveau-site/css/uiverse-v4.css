@@ -1,0 +1,56 @@
+/* ======== Composants inspirés de Uiverse (uiverse.io, licence MIT), adaptés aux couleurs du Chinook ======== */
+/* Essai : chargé seulement par index-v4.html (FR et EN). Pour tout annuler, enlever le <link> de ces deux pages. */
+
+/* ======== 1. Bouton principal : le carré à flèche s'étend au survol ======== */
+/* D'après adamgiebl : uiverse.io/adamgiebl/new-bird-34 */
+
+.btn-go {position: relative; justify-content: flex-start; padding-right: 66px; overflow: hidden; transition: color 0.3s;}
+.btn-go:hover {background: var(--orange); border-color: var(--orange);}
+.btn-go > span {position: relative; z-index: 1;}
+.btn-go::before {content: ""; position: absolute; inset: 3px 3px 3px auto; width: 40px; border-radius: 3px; background: var(--carbon); transition: width 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);}
+.btn-go > svg {position: absolute; right: 14px; width: 18px; height: 18px; color: #fff; transition: transform 0.3s;}
+.btn-go:hover, .btn-go:focus-visible {color: #fff;}
+.btn-go:hover::before, .btn-go:focus-visible::before {width: calc(100% - 6px);}
+.btn-go:hover > svg {transform: translateX(3px);}
+.btn-go:active::before {background: #26303a;}
+
+@media (max-width: 960px) {
+    .race-buttons .btn-go {flex-grow: 1.4; padding-right: 52px;}
+    .race-buttons #race-pause {padding-inline: 6px;}
+}
+
+/* ======== 2. Résultats : la course survolée ressort, les autres s'effacent ======== */
+/* D'après kamehame-ha : uiverse.io/kamehame-ha/chilly-snake-91 */
+
+.result {transition: opacity 0.3s;}
+.result img {transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);}
+.result h3 {transition: color 0.3s;}
+@media (hover: hover) {
+    .result:hover {background: none;}
+    .results:hover > .result:not(:hover) {opacity: 0.4;}
+    .result:hover img {transform: scale(1.05);}
+    .result:hover h3 {color: var(--sky);}
+}
+
+/* ======== 3. Curseur du vent : la barre se remplit selon la force ======== */
+/* D'après Galahhad : uiverse.io/Galahhad/happy-dodo-17. js/accueil-v4.js tient --niveau à jour (0 à 1). */
+
+#wind {--barre: 8px; --plein: calc(14px + (100% - 28px) * var(--niveau, 0.5));}
+#wind::-webkit-slider-runnable-track {height: var(--barre); border-radius: 99px; background: linear-gradient(90deg, var(--orange) var(--plein), rgb(255 255 255 / 0.35) var(--plein)); transition: height 0.15s;}
+#wind::-moz-range-track {height: var(--barre); border-radius: 99px; background: linear-gradient(90deg, var(--orange) var(--plein), rgb(255 255 255 / 0.35) var(--plein)); transition: height 0.15s;}
+#wind::-webkit-slider-thumb {margin-top: calc(var(--barre) / 2 - 14px); border: 5px solid var(--orange); background: #fff; transition: margin 0.15s;}
+#wind::-moz-range-thumb {box-sizing: border-box; border: 5px solid var(--orange); background: #fff;}
+#wind:hover, #wind:active {--barre: 14px;}
+
+/* ======== 4. Grands liens du bas : le coin à flèche remplit la carte au survol ======== */
+/* D'après Prince4fff : uiverse.io/Prince4fff/slippery-baboon-37 */
+
+.doors a {position: relative; z-index: 0; padding-right: 88px; overflow: hidden; transition: color 0.3s;}
+.doors a:hover {background: var(--orange); color: var(--carbon);}
+.doors a + a:hover {background: var(--sky); color: var(--carbon);}
+.doors a::before {content: ""; position: absolute; inset: -1px; z-index: -1; background: #fff; clip-path: circle(64px at 100% 0); transition: clip-path 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);}
+.doors a:hover::before, .doors a:focus-visible::before {clip-path: circle(160% at 100% 0);}
+.doors a + a:focus-visible {color: var(--carbon);}
+.doors svg {position: absolute; top: 13px; right: 13px; width: 24px; height: 24px; color: var(--carbon); transition: transform 0.3s;}
+.doors a + a svg {color: var(--sky);}
+.doors a:hover svg {transform: translate(3px, -3px);}
