@@ -12,6 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Saira:wdth,wght@100..125,500..700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="../css/style-v4.css">
+    <link rel="stylesheet" href="../css/uiverse-v4.css">
     <script src="../js/accueil-v4.js" defer></script>
 </head>
 <body>
@@ -51,7 +52,14 @@
             <ul class="steps events contact">
                 <li>
                     <h3>Email</h3>
-                    <p><a href="mailto:chinook@etsmtl.ca">chinook@etsmtl.ca</a></p>
+                    <p class="courriel">
+                        <a href="mailto:chinook@etsmtl.ca">chinook@etsmtl.ca</a>
+                        <button type="button" class="copier" data-copie="chinook@etsmtl.ca" data-fait="Copied!" aria-label="Copy the email address" hidden>
+                            <span class="bulle" role="status">Copy</span>
+                            <svg class="feuilles" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M9 8h11v13H9zM15 8V3H4v13h5"/></svg>
+                            <svg class="coche" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m5 13 5 5 9-11"/></svg>
+                        </button>
+                    </p>
                 </li>
                 <li>
                     <h3>Address</h3>
@@ -61,7 +69,7 @@
                         1100 Notre-Dame Street West<br>
                         Montréal, Québec&nbsp; H3C 1K3
                     </p>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=1100+rue+Notre-Dame+Ouest+Montr%C3%A9al+H3C+1K3" class="more">View on the map</a>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query=1100+rue+Notre-Dame+Ouest+Montr%C3%A9al+H3C+1K3" class="more more-go" id="carte-lien" target="_blank"><span>View on the map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d="M4 12h16M13 5l7 7-7 7"/></svg></a>
                 </li>
                 <li>
                     <h3>Social media</h3>
@@ -80,14 +88,23 @@
                 </li>
             </ul>
         </section>
+        <!-- ===================== CARTE (fenêtre ouverte par « Voir sur la carte ») ===================== -->
+        <!-- La carte Google n'est chargée qu'à l'ouverture (data-src), par js/accueil-v4.js. -->
+        <dialog class="carte" id="carte" aria-labelledby="carte-titre">
+            <div class="carte-haut">
+                <h2 id="carte-titre">Where to find us</h2>
+                <button type="button" class="carte-fermer" aria-label="Close the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" d="M5 5l14 14M19 5 5 19"/></svg></button>
+            </div>
+            <iframe data-src="https://www.google.com/maps?q=1100+rue+Notre-Dame+Ouest+Montr%C3%A9al+H3C+1K3&amp;z=16&amp;hl=en&amp;output=embed" title="Google Maps: 1100 Notre-Dame Street West, Montréal"></iframe>
+        </dialog>
     </main>
 
     <!-- ===================== APPEL ET PIED DE PAGE ===================== -->
     <footer class="band foot">
         <h2>Come on board</h2>
         <div class="doors">
-            <a href="contribute.html#equipe"><strong>You study at ÉTS</strong> Join the team</a>
-            <a href="#joindre"><strong>You are a company</strong> Become a partner</a>
+            <a href="contribute.html#equipe"><strong>You study at ÉTS</strong> Join the team<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M8 6h10v10"/></svg></a>
+            <a href="#joindre"><strong>You are a company</strong> Become a partner<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M8 6h10v10"/></svg></a>
         </div>
         <nav aria-label="Footer">
             <a href="index-v4.html">Home</a>

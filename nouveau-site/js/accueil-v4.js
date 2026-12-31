@@ -291,3 +291,48 @@ if (document.getElementById("rides-nav")) {
     addEventListener("resize", demander);
     suivre();
 }
+
+/* ======== Contact : bouton pour copier le courriel ======== */
+for (const bouton of document.querySelectorAll(".copier")) {
+    const bulle = bouton.querySelector(".bulle");
+    const avant = bulle.textContent;
+    let minuterie = 0;
+    bouton.hidden = false;
+    bouton.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(bouton.dataset.copie);
+        } catch {
+            // Presse-papiers moderne refusé ou absent : ancienne méthode
+            const champ = document.createElement("textarea");
+            champ.value = bouton.dataset.copie;
+            champ.style.cssText = "position: fixed; top: 0; opacity: 0;";
+            document.body.append(champ);
+            champ.select();
+            const ok = document.execCommand("copy");
+            champ.remove();
+            bouton.focus({ preventScroll: true });
+            if (!ok) return;
+        }
+        bulle.textContent = bouton.dataset.fait;
+        bouton.classList.add("fait");
+        clearTimeout(minuterie);
+        minuterie = setTimeout(() => { bouton.classList.remove("fait"); bulle.textContent = avant; }, 2000);
+    });
+}
+
+/* ======== Contact : « Voir sur la carte » ouvre une fenêtre sur la page ======== */
+if (document.getElementById("carte")) {
+    const carte = document.getElementById("carte");
+    const cadre = carte.querySelector("iframe");
+
+    document.getElementById("carte-lien").addEventListener("click", (e) => {
+        // Ctrl + clic ou clic du milieu : le lien Google Maps garde son comportement normal
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        if (!cadre.src) cadre.src = cadre.dataset.src;
+        carte.showModal();
+    });
+    carte.querySelector(".carte-fermer").addEventListener("click", () => carte.close());
+    // Un clic à côté de la fenêtre la ferme (la touche Échap le fait déjà)
+    carte.addEventListener("click", (e) => { if (e.target === carte) carte.close(); });
+}
