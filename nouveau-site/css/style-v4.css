@@ -50,7 +50,8 @@ a {color: inherit;}
 .menu {display: flex; align-items: center; gap: clamp(14px, 1.9vw, 30px); font-size: 15px; font-weight: 500;}
 .menu a:not(.btn) {padding: 10px 0; text-decoration: none; text-underline-offset: 7px; text-decoration-thickness: 2px;}
 .menu a:not(.btn):hover, .menu a[aria-current]:not(.btn) {text-decoration: underline;}
-.menu-btn {display: none; min-height: 44px; padding: 8px 18px; border: 2px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 600 16px var(--text); cursor: pointer;}
+/* flex: none : sur un écran étroit, c'est le logo qui rapetisse, pas le bouton (sinon son texte se décentre) */
+.menu-btn {display: none; flex: none; min-height: 44px; text-align: center; white-space: nowrap; padding: 8px 18px; border: 2px solid currentColor; border-radius: 4px; background: none; color: inherit; font: 600 16px var(--text); cursor: pointer;}
 .top.solid {padding-block: 8px; background: #fff; color: var(--ink); box-shadow: 0 1px 0 var(--line);}
 .top.solid .top-logo img {filter: none;}
 
