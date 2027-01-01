@@ -186,12 +186,12 @@ input[type="range"]::-moz-range-thumb {width: 28px; height: 28px; border: 0; bor
 .page-head-full > img {object-position: 50% 100%;}
 .page-head-full::after {background: linear-gradient(rgb(8 26 60 / 0.7), rgb(8 26 60 / 0.35) 16%, transparent 34%);}
 
-/* Variante : la photo tient dans l'écran, on coupe surtout le haut de la voile (page Contribuer) */
+/* Variante : la photo tient dans l'écran, on coupe surtout le haut de la voile (page Partenaires) */
 .page-head-sail {min-height: min(100svh, 66.66vw);}
 .page-head-sail > img {object-position: 50% 80%;}
 /* Sombre à gauche derrière le titre, léger à droite pour garder les visages clairs */
 .page-head-sail::after {background: radial-gradient(46% 50% at 14% 12%, rgb(8 26 60 / 0.8) 40%, transparent), linear-gradient(rgb(8 26 60 / 0.8), rgb(8 26 60 / 0.5) 12%, transparent 26%);}
-.page-head-sail .page-head-text p {max-width: 21em;}
+.page-head-sail .page-head-text p {max-width: 21em; text-wrap: balance;}
 
 /* Texte courant */
 .two-cols {display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px clamp(24px, 5vw, 80px);}
